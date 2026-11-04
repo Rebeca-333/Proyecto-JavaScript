@@ -1,0 +1,242 @@
+[
+  {
+    "id": 1,
+    "titulo": "Abbey Road",
+    "artista": "The Beatles",
+    "precio": 29.99,
+    "stock": 12,
+    "imagen": "https://upload.wikimedia.org/wikipedia/en/4/42/Beatles_-_Abbey_Road.jpg"
+  },
+  {
+    "id": 2,
+    "titulo": "The Dark Side of the Moon",
+    "artista": "Pink Floyd",
+    "precio": 32.50,
+    "stock": 8,
+    "imagen": "https://upload.wikimedia.org/wikipedia/en/3/3b/Dark_Side_of_the_Moon.png"
+  },
+  {
+    "id": 3,
+    "titulo": "Thriller",
+    "artista": "Michael Jackson",
+    "precio": 27.99,
+    "stock": 15,
+    "imagen": "https://upload.wikimedia.org/wikipedia/en/5/55/Michael_Jackson_-_Thriller.png"
+  },
+  {
+    "id": 4,
+    "titulo": "Rumours",
+    "artista": "Fleetwood Mac",
+    "precio": 28.00,
+    "stock": 10,
+    "imagen": "https://upload.wikimedia.org/wikipedia/en/f/fb/FMacRumours.PNG"
+  },
+  {
+    "id": 5,
+    "titulo": "Back in Black",
+    "artista": "AC/DC",
+    "precio": 26.50,
+    "stock": 6,
+    "imagen": "https://upload.wikimedia.org/wikipedia/commons/3/3e/ACDC_Back_in_Black_cover.svg"
+  },
+  {
+    "id": 6,
+    "titulo": "Random Access Memories",
+    "artista": "Daft Punk",
+    "precio": 35.00,
+    "stock": 9,
+    "imagen": "https://upload.wikimedia.org/wikipedia/en/a/a7/Random_Access_Memories.jpg"
+  },
+  {
+    "id": 7,
+    "titulo": "Nevermind",
+    "artista": "Nirvana",
+    "precio": 30.00,
+    "stock": 7,
+    "imagen": "https://upload.wikimedia.org/wikipedia/en/b/b7/NirvanaNevermindalbumcover.jpg"
+  },
+  {
+    "id": 8,
+    "titulo": "To Pimp a Butterfly",
+    "artista": "Kendrick Lamar",
+    "precio": 31.99,
+    "stock": 5,
+    "imagen": "https://upload.wikimedia.org/wikipedia/en/f/f6/Kendrick_Lamar_-_To_Pimp_a_Butterfly.png"
+  },
+  {
+    "id": 9,
+    "titulo": "AM",
+    "artista": "Arctic Monkeys",
+    "precio": 25.99,
+    "stock": 14,
+    "imagen": "https://upload.wikimedia.org/wikipedia/commons/e/e7/Arctic_Monkeys_-_AM.png"
+  },
+  {
+    "id": 10,
+    "titulo": "El Madrileño",
+    "artista": "C. Tangana",
+    "precio": 28.50,
+    "stock": 11,
+    "imagen": "https://i.scdn.co/image/ab67616d0000b273449dbddf08a95635073e5a5f"
+  },
+  {
+    "id": 11,
+    "titulo": "Motomami",
+    "artista": "Rosalía",
+    "precio": 29.00,
+    "stock": 13,
+    "imagen": "https://upload.wikimedia.org/wikipedia/en/1/1a/Rosal%C3%ADa_-_Motomami.png"
+  },
+  {
+    "id": 12,
+    "titulo": "Kind of Blue",
+    "artista": "Miles Davis",
+    "precio": 33.00,
+    "stock": 4,
+    "imagen": "https://upload.wikimedia.org/wikipedia/en/9/9c/MilesDavisKindofBlue.jpg"
+  },
+  {
+    "id": 13,
+    "titulo": "The Rise and Fall of Ziggy Stardust",
+    "artista": "David Bowie",
+    "precio": 27.50,
+    "stock": 8,
+    "imagen": "https://upload.wikimedia.org/wikipedia/en/0/01/ZiggyStardust.jpg"
+  },
+  {
+    "id": 14,
+    "titulo": "Legend",
+    "artista": "Bob Marley & The Wailers",
+    "precio": 24.99,
+    "stock": 18,
+    "imagen": "https://upload.wikimedia.org/wikipedia/en/0/00/Legend_Bob_Marley.jpg"
+  },
+  {
+    "id": 15,
+    "titulo": "Currents",
+    "artista": "Tame Impala",
+    "precio": 32.00,
+    "stock": 10,
+    "imagen": "https://upload.wikimedia.org/wikipedia/en/9/9b/Tame_Impala_-_Currents.png"
+  },
+  {
+    "id": 16,
+    "titulo": "Born to Die",
+    "artista": "Lana Del Rey",
+    "precio": 26.99,
+    "stock": 9,
+    "imagen": "https://upload.wikimedia.org/wikipedia/en/2/29/BornToDieAlbumCover.png"
+  },
+  {
+    "id": 17,
+    "titulo": "A Night at the Opera",
+    "artista": "Queen",
+    "precio": 31.00,
+    "stock": 6,
+    "imagen": "https://upload.wikimedia.org/wikipedia/en/4/4d/Queen_A_Night_At_The_Opera.png"
+  },
+  {
+    "id": 18,
+    "titulo": "Un Verano Sin Ti",
+    "artista": "Bad Bunny",
+    "precio": 34.99,
+    "stock": 15,
+    "imagen": "https://upload.wikimedia.org/wikipedia/en/a/a5/Bad_Bunny_-_Un_Verano_Sin_Ti.png"
+  },
+  {
+    "id": 19,
+    "titulo": "Discovery",
+    "artista": "Daft Punk",
+    "precio": 29.50,
+    "stock": 7,
+    "imagen": "https://upload.wikimedia.org/wikipedia/en/a/ae/Daft_Punk_-_Discovery.png"
+  },
+  {
+    "id": 20,
+    "titulo": "Hotel California",
+    "artista": "Eagles",
+    "precio": 23.99,
+    "stock": 12,
+    "imagen": "https://upload.wikimedia.org/wikipedia/en/4/49/Hotelcalifornia.jpg"
+  },
+  {
+    "id": 21,
+    "titulo": "Led Zeppelin IV",
+    "artista": "Led Zeppelin",
+    "precio": 28.99,
+    "stock": 10,
+    "imagen": "https://upload.wikimedia.org/wikipedia/en/2/26/Led_Zeppelin_IV_%28album_cover%29.jpg"
+  },
+  {
+    "id": 22,
+    "titulo": "Purple Rain",
+    "artista": "Prince",
+    "precio": 26.00,
+    "stock": 8,
+    "imagen": "https://upload.wikimedia.org/wikipedia/en/9/9c/Prince_and_the_Revolution_-_Purple_Rain_LP_cover.png"
+  },
+  {
+    "id": 23,
+    "titulo": "Back to Black",
+    "artista": "Amy Winehouse",
+    "precio": 27.00,
+    "stock": 14,
+    "imagen": "https://upload.wikimedia.org/wikipedia/en/b/b7/Amy_Winehouse_-_Back_to_Black_%28album%29.png"
+  },
+  {
+    "id": 24,
+    "titulo": "Blonde",
+    "artista": "Frank Ocean",
+    "precio": 36.00,
+    "stock": 3,
+    "imagen": "https://upload.wikimedia.org/wikipedia/en/a/a0/Blonde_%28Frank_Ocean_album%29.png"
+  },
+  {
+    "id": 25,
+    "titulo": "Ok Computer",
+    "artista": "Radiohead",
+    "precio": 31.50,
+    "stock": 9,
+    "imagen": "https://upload.wikimedia.org/wikipedia/en/b/ba/Radioheadokcomputer.png"
+  },
+  {
+    "id": 26,
+    "titulo": "After Hours",
+    "artista": "The Weeknd",
+    "precio": 32.99,
+    "stock": 11,
+    "imagen": "https://upload.wikimedia.org/wikipedia/en/c/c1/The_Weeknd_-_After_Hours.png"
+  },
+  {
+    "id": 27,
+    "titulo": "Fine Line",
+    "artista": "Harry Styles",
+    "precio": 29.99,
+    "stock": 13,
+    "imagen": "https://upload.wikimedia.org/wikipedia/en/a/a2/Harry_Styles_-_Fine_Line.png"
+  },
+  {
+    "id": 28,
+    "titulo": "Siboney / Clásicos",
+    "artista": "Natalia Lafourcade",
+    "precio": 25.00,
+    "stock": 7,
+    "imagen": "https://i.scdn.co/image/ab67616d0000b2734310d540243e8bb8a3952f9b"
+  },
+  {
+    "id": 29,
+    "titulo": "Straight Outta Compton",
+    "artista": "N.W.A",
+    "precio": 28.00,
+    "stock": 5,
+    "imagen": "https://upload.wikimedia.org/wikipedia/en/f/f6/StraightOuttaComptonCover.jpg"
+  },
+  {
+    "id": 30,
+    "titulo": "Future Nostalgia",
+    "artista": "Dua Lipa",
+    "precio": 27.99,
+    "stock": 16,
+    "imagen": "https://upload.wikimedia.org/wikipedia/en/f/f1/Dua_Lipa_-_Future_Nostalgia_%28Official_Album_Cover%29.png"
+  }
+]
