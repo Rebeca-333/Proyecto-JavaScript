@@ -17,6 +17,7 @@ export class Disco {
     obtenerDetalles(){}
 }
 
+//Clase Usuario para establcer los atributos del objeto usuarios(Necesario para el Registro y Login sobretodo)
 export class Usuario {
     constructor(id, nombre, email, password) {
         this.id=id;
