@@ -1,242 +1,302 @@
 [
   {
     "id": 1,
-    "titulo": "Abbey Road",
-    "artista": "The Beatles",
-    "precio": 29.99,
-    "stock": 12,
-    "imagen": "https://upload.wikimedia.org/wikipedia/en/4/42/Beatles_-_Abbey_Road.jpg"
+    "titulo": "The Dark Side of the Moon",
+    "artista": "Pink Floyd",
+    "precio": 38.50,
+    "stock": 10,
+    "imagen": "dark_side.png",
+    "genero": "Rock",
+    "fechaAgregado": "2026-01-10"
   },
   {
     "id": 2,
-    "titulo": "The Dark Side of the Moon",
-    "artista": "Pink Floyd",
-    "precio": 32.50,
-    "stock": 8,
-    "imagen": "https://upload.wikimedia.org/wikipedia/en/3/3b/Dark_Side_of_the_Moon.png"
+    "titulo": "Thriller",
+    "artista": "Michael Jackson",
+    "precio": 32.00,
+    "stock": 15,
+    "imagen": "thriller.jpg",
+    "genero": "Pop",
+    "fechaAgregado": "2026-01-12"
   },
   {
     "id": 3,
-    "titulo": "Thriller",
-    "artista": "Michael Jackson",
-    "precio": 27.99,
-    "stock": 15,
-    "imagen": "https://upload.wikimedia.org/wikipedia/en/5/55/Michael_Jackson_-_Thriller.png"
+    "titulo": "The Blueprint",
+    "artista": "Jay-Z",
+    "precio": 34.00,
+    "stock": 8,
+    "imagen": "blueprint.jpg",
+    "genero": "Hip-Hop",
+    "fechaAgregado": "2026-01-15"
   },
   {
     "id": 4,
-    "titulo": "Rumours",
-    "artista": "Fleetwood Mac",
-    "precio": 28.00,
-    "stock": 10,
-    "imagen": "https://upload.wikimedia.org/wikipedia/en/f/fb/FMacRumours.PNG"
+    "titulo": "Kind of Blue",
+    "artista": "Miles Davis",
+    "precio": 40.00,
+    "stock": 6,
+    "imagen": "kind_of_blue.jpg",
+    "genero": "Jazz",
+    "fechaAgregado": "2026-01-18"
   },
   {
     "id": 5,
-    "titulo": "Back in Black",
-    "artista": "AC/DC",
-    "precio": 26.50,
-    "stock": 6,
-    "imagen": "https://upload.wikimedia.org/wikipedia/commons/3/3e/ACDC_Back_in_Black_cover.svg"
+    "titulo": "Random Access Memories",
+    "artista": "Daft Punk",
+    "precio": 42.00,
+    "stock": 9,
+    "imagen": "ram.jpg",
+    "genero": "Electronica",
+    "fechaAgregado": "2026-01-20"
   },
   {
     "id": 6,
-    "titulo": "Random Access Memories",
-    "artista": "Daft Punk",
-    "precio": 35.00,
-    "stock": 9,
-    "imagen": "https://upload.wikimedia.org/wikipedia/en/a/a7/Random_Access_Memories.jpg"
+    "titulo": "Legend",
+    "artista": "Bob Marley & The Wailers",
+    "precio": 29.99,
+    "stock": 14,
+    "imagen": "legend.jpg",
+    "genero": "Reggae",
+    "fechaAgregado": "2026-01-22"
   },
   {
     "id": 7,
-    "titulo": "Nevermind",
-    "artista": "Nirvana",
-    "precio": 30.00,
+    "titulo": "Master of Puppets",
+    "artista": "Metallica",
+    "precio": 36.50,
     "stock": 7,
-    "imagen": "https://upload.wikimedia.org/wikipedia/en/b/b7/NirvanaNevermindalbumcover.jpg"
+    "imagen": "master_puppets.jpg",
+    "genero": "Metal",
+    "fechaAgregado": "2026-01-25"
   },
   {
     "id": 8,
-    "titulo": "To Pimp a Butterfly",
-    "artista": "Kendrick Lamar",
-    "precio": 31.99,
-    "stock": 5,
-    "imagen": "https://upload.wikimedia.org/wikipedia/en/f/f6/Kendrick_Lamar_-_To_Pimp_a_Butterfly.png"
+    "titulo": "Un Canto a la Vida",
+    "artista": "Mercedes Sosa",
+    "precio": 28.00,
+    "stock": 11,
+    "imagen": "mercedes_sosa.jpg",
+    "genero": "Folk",
+    "fechaAgregado": "2026-01-28"
   },
   {
     "id": 9,
-    "titulo": "AM",
-    "artista": "Arctic Monkeys",
-    "precio": 25.99,
-    "stock": 14,
-    "imagen": "https://upload.wikimedia.org/wikipedia/commons/e/e7/Arctic_Monkeys_-_AM.png"
+    "titulo": "Siembra",
+    "artista": "Willie Colón & Rubén Blades",
+    "precio": 33.50,
+    "stock": 12,
+    "imagen": "siembra.jpg",
+    "genero": "Salsa",
+    "fechaAgregado": "2026-02-01"
   },
   {
     "id": 10,
-    "titulo": "El Madrileño",
-    "artista": "C. Tangana",
-    "precio": 28.50,
-    "stock": 11,
-    "imagen": "https://i.scdn.co/image/ab67616d0000b273449dbddf08a95635073e5a5f"
+    "titulo": "Interstellar (Original Motion Picture Soundtrack)",
+    "artista": "Hans Zimmer",
+    "precio": 45.00,
+    "stock": 5,
+    "imagen": "interstellar.jpg",
+    "genero": "Soundtrack",
+    "fechaAgregado": "2026-02-03"
   },
   {
     "id": 11,
-    "titulo": "Motomami",
-    "artista": "Rosalía",
-    "precio": 29.00,
-    "stock": 13,
-    "imagen": "https://upload.wikimedia.org/wikipedia/en/1/1a/Rosal%C3%ADa_-_Motomami.png"
+    "titulo": "Nevermind",
+    "artista": "Nirvana",
+    "precio": 31.00,
+    "stock": 18,
+    "imagen": "nevermind.jpg",
+    "genero": "Rock",
+    "fechaAgregado": "2026-02-05"
   },
   {
     "id": 12,
-    "titulo": "Kind of Blue",
-    "artista": "Miles Davis",
-    "precio": 33.00,
-    "stock": 4,
-    "imagen": "https://upload.wikimedia.org/wikipedia/en/9/9c/MilesDavisKindofBlue.jpg"
+    "titulo": "1989",
+    "artista": "Taylor Swift",
+    "precio": 35.00,
+    "stock": 20,
+    "imagen": "1989_taylor.jpg",
+    "genero": "Pop",
+    "fechaAgregado": "2026-02-08"
   },
   {
     "id": 13,
-    "titulo": "The Rise and Fall of Ziggy Stardust",
-    "artista": "David Bowie",
-    "precio": 27.50,
-    "stock": 8,
-    "imagen": "https://upload.wikimedia.org/wikipedia/en/0/01/ZiggyStardust.jpg"
+    "titulo": "To Pimp a Butterfly",
+    "artista": "Kendrick Lamar",
+    "precio": 39.00,
+    "stock": 7,
+    "imagen": "tpab.jpg",
+    "genero": "Hip-Hop",
+    "fechaAgregado": "2026-02-10"
   },
   {
     "id": 14,
-    "titulo": "Legend",
-    "artista": "Bob Marley & The Wailers",
-    "precio": 24.99,
-    "stock": 18,
-    "imagen": "https://upload.wikimedia.org/wikipedia/en/0/00/Legend_Bob_Marley.jpg"
+    "titulo": "A Love Supreme",
+    "artista": "John Coltrane",
+    "precio": 37.50,
+    "stock": 6,
+    "imagen": "a_love_supreme.jpg",
+    "genero": "Jazz",
+    "fechaAgregado": "2026-02-13"
   },
   {
     "id": 15,
-    "titulo": "Currents",
-    "artista": "Tame Impala",
-    "precio": 32.00,
-    "stock": 10,
-    "imagen": "https://upload.wikimedia.org/wikipedia/en/9/9b/Tame_Impala_-_Currents.png"
+    "titulo": "Crossschex",
+    "artista": "Moderat",
+    "precio": 34.00,
+    "stock": 8,
+    "imagen": "moderat.jpg",
+    "genero": "Electronica",
+    "fechaAgregado": "2026-02-15"
   },
   {
     "id": 16,
-    "titulo": "Born to Die",
-    "artista": "Lana Del Rey",
-    "precio": 26.99,
+    "titulo": "Reckless",
+    "artista": "Buju Banton",
+    "precio": 30.00,
     "stock": 9,
-    "imagen": "https://upload.wikimedia.org/wikipedia/en/2/29/BornToDieAlbumCover.png"
+    "imagen": "buju.jpg",
+    "genero": "Reggae",
+    "fechaAgregado": "2026-02-18"
   },
   {
     "id": 17,
-    "titulo": "A Night at the Opera",
-    "artista": "Queen",
-    "precio": 31.00,
-    "stock": 6,
-    "imagen": "https://upload.wikimedia.org/wikipedia/en/4/4d/Queen_A_Night_At_The_Opera.png"
+    "titulo": "The Number of the Beast",
+    "artista": "Iron Maiden",
+    "precio": 36.00,
+    "stock": 10,
+    "imagen": "iron_maiden.jpg",
+    "genero": "Metal",
+    "fechaAgregado": "2026-02-20"
   },
   {
     "id": 18,
-    "titulo": "Un Verano Sin Ti",
-    "artista": "Bad Bunny",
-    "precio": 34.99,
-    "stock": 15,
-    "imagen": "https://upload.wikimedia.org/wikipedia/en/a/a5/Bad_Bunny_-_Un_Verano_Sin_Ti.png"
+    "titulo": "Buena Vista Social Club",
+    "artista": "Buena Vista Social Club",
+    "precio": 38.00,
+    "stock": 13,
+    "imagen": "buena_vista.jpg",
+    "genero": "Folk",
+    "fechaAgregado": "2026-02-22"
   },
   {
     "id": 19,
-    "titulo": "Discovery",
-    "artista": "Daft Punk",
-    "precio": 29.50,
-    "stock": 7,
-    "imagen": "https://upload.wikimedia.org/wikipedia/en/a/ae/Daft_Punk_-_Discovery.png"
+    "titulo": "Celia & Johnny",
+    "artista": "Celia Cruz & Johnny Pacheco",
+    "precio": 32.50,
+    "stock": 11,
+    "imagen": "celia_cruz.jpg",
+    "genero": "Salsa",
+    "fechaAgregado": "2026-02-25"
   },
   {
     "id": 20,
-    "titulo": "Hotel California",
-    "artista": "Eagles",
-    "precio": 23.99,
-    "stock": 12,
-    "imagen": "https://upload.wikimedia.org/wikipedia/en/4/49/Hotelcalifornia.jpg"
+    "titulo": "The Lord of the Rings (Soundtrack)",
+    "artista": "Howard Shore",
+    "precio": 48.00,
+    "stock": 4,
+    "imagen": "lotr.jpg",
+    "genero": "Soundtrack",
+    "fechaAgregado": "2026-02-28"
   },
   {
     "id": 21,
-    "titulo": "Led Zeppelin IV",
-    "artista": "Led Zeppelin",
-    "precio": 28.99,
-    "stock": 10,
-    "imagen": "https://upload.wikimedia.org/wikipedia/en/2/26/Led_Zeppelin_IV_%28album_cover%29.jpg"
+    "titulo": "Abbey Road",
+    "artista": "The Beatles",
+    "precio": 35.99,
+    "stock": 16,
+    "imagen": "abbey_road.jpg",
+    "genero": "Rock",
+    "fechaAgregado": "2026-03-01"
   },
   {
     "id": 22,
-    "titulo": "Purple Rain",
-    "artista": "Prince",
-    "precio": 26.00,
-    "stock": 8,
-    "imagen": "https://upload.wikimedia.org/wikipedia/en/9/9c/Prince_and_the_Revolution_-_Purple_Rain_LP_cover.png"
+    "titulo": "Future Nostalgia",
+    "artista": "Dua Lipa",
+    "precio": 33.00,
+    "stock": 12,
+    "imagen": "future_nostalgia.jpg",
+    "genero": "Pop",
+    "fechaAgregado": "2026-03-03"
   },
   {
     "id": 23,
-    "titulo": "Back to Black",
-    "artista": "Amy Winehouse",
-    "precio": 27.00,
-    "stock": 14,
-    "imagen": "https://upload.wikimedia.org/wikipedia/en/b/b7/Amy_Winehouse_-_Back_to_Black_%28album%29.png"
+    "titulo": "Illmatic",
+    "artista": "Nas",
+    "precio": 35.00,
+    "stock": 9,
+    "imagen": "illmatic.jpg",
+    "genero": "Hip-Hop",
+    "fechaAgregado": "2026-03-05"
   },
   {
     "id": 24,
-    "titulo": "Blonde",
-    "artista": "Frank Ocean",
-    "precio": 36.00,
-    "stock": 3,
-    "imagen": "https://upload.wikimedia.org/wikipedia/en/a/a0/Blonde_%28Frank_Ocean_album%29.png"
+    "titulo": "Head Hunters",
+    "artista": "Herbie Hancock",
+    "precio": 37.00,
+    "stock": 7,
+    "imagen": "head_hunters.jpg",
+    "genero": "Jazz",
+    "fechaAgregado": "2026-03-08"
   },
   {
     "id": 25,
-    "titulo": "Ok Computer",
-    "artista": "Radiohead",
-    "precio": 31.50,
-    "stock": 9,
-    "imagen": "https://upload.wikimedia.org/wikipedia/en/b/ba/Radioheadokcomputer.png"
+    "titulo": "Selected Ambient Works 85-92",
+    "artista": "Aphex Twin",
+    "precio": 39.50,
+    "stock": 5,
+    "imagen": "aphex_twin.jpg",
+    "genero": "Electronica",
+    "fechaAgregado": "2026-03-10"
   },
   {
     "id": 26,
-    "titulo": "After Hours",
-    "artista": "The Weeknd",
-    "precio": 32.99,
-    "stock": 11,
-    "imagen": "https://upload.wikimedia.org/wikipedia/en/c/c1/The_Weeknd_-_After_Hours.png"
+    "titulo": "Catch a Fire",
+    "artista": "The Wailers",
+    "precio": 31.50,
+    "stock": 10,
+    "imagen": "catch_a_fire.jpg",
+    "genero": "Reggae",
+    "fechaAgregado": "2026-03-12"
   },
   {
     "id": 27,
-    "titulo": "Fine Line",
-    "artista": "Harry Styles",
-    "precio": 29.99,
-    "stock": 13,
-    "imagen": "https://upload.wikimedia.org/wikipedia/en/a/a2/Harry_Styles_-_Fine_Line.png"
+    "titulo": "Paranoid",
+    "artista": "Black Sabbath",
+    "precio": 34.50,
+    "stock": 11,
+    "imagen": "paranoid.jpg",
+    "genero": "Metal",
+    "fechaAgregado": "2026-03-15"
   },
   {
     "id": 28,
-    "titulo": "Siboney / Clásicos",
-    "artista": "Natalia Lafourcade",
-    "precio": 25.00,
-    "stock": 7,
-    "imagen": "https://i.scdn.co/image/ab67616d0000b2734310d540243e8bb8a3952f9b"
+    "titulo": "At Last!",
+    "artista": "Etta James",
+    "precio": 29.50,
+    "stock": 14,
+    "imagen": "etta_james.jpg",
+    "genero": "Blues",
+    "fechaAgregado": "2026-03-18"
   },
   {
     "id": 29,
-    "titulo": "Straight Outta Compton",
-    "artista": "N.W.A",
-    "precio": 28.00,
-    "stock": 5,
-    "imagen": "https://upload.wikimedia.org/wikipedia/en/f/f6/StraightOuttaComptonCover.jpg"
+    "titulo": "Buscando América",
+    "artista": "Blade",
+    "precio": 31.00,
+    "stock": 8,
+    "imagen": "buscando_america.jpg",
+    "genero": "Salsa",
+    "fechaAgregado": "2026-03-20"
   },
   {
     "id": 30,
-    "titulo": "Future Nostalgia",
-    "artista": "Dua Lipa",
-    "precio": 27.99,
-    "stock": 16,
-    "imagen": "https://upload.wikimedia.org/wikipedia/en/f/f1/Dua_Lipa_-_Future_Nostalgia_%28Official_Album_Cover%29.png"
+    "titulo": "Blade Runner (Original Soundtrack)",
+    "artista": "Vangelis",
+    "precio": 41.00,
+    "stock": 6,
+    "imagen": "blade_runner.jpg",
+    "genero": "Soundtrack",
+    "fechaAgregado": "2026-03-22"
   }
 ]

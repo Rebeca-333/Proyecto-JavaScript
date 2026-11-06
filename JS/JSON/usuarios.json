@@ -4,6 +4,7 @@
     "nombre": "Carlos Pérez",
     "email": "carlos.perez@email.com",
     "password": "password123",
+    "rol": "cliente",
     "carrito": []
   },
   {
@@ -11,6 +12,7 @@
     "nombre": "Ana Gómez",
     "email": "ana.gomez@email.com",
     "password": "securePass456",
+    "rol": "cliente",
     "carrito": []
   },
   {
@@ -18,125 +20,31 @@
     "nombre": "Luis Martínez",
     "email": "luis.m@email.com",
     "password": "mypassword789",
+    "rol": "cliente",
     "carrito": []
   },
   {
     "id": 4,
-    "nombre": "Sofía Rodríguez",
-    "email": "sofia.rod@email.com",
-    "password": "sofia1234",
-    "carrito": []
+    "nombre": "Jefe Admin",
+    "email": "admin@tienda.com",
+    "password": "admin123",
+    "rol": "admin",
+    "discosAgregados": [1, 5, 12]
   },
   {
     "id": 5,
-    "nombre": "David Fernández",
-    "email": "david.fer@email.com",
-    "password": "davidpass",
-    "carrito": []
+    "nombre": "Sofía Gestora",
+    "email": "sofia.admin@tienda.com",
+    "password": "adminpass456",
+    "rol": "admin",
+    "discosAgregados": [2, 8]
   },
   {
     "id": 6,
-    "nombre": "Lucía López",
-    "email": "lucia.lopez@email.com",
-    "password": "lucia2026",
-    "carrito": []
-  },
-  {
-    "id": 7,
-    "nombre": "Jorge Ramírez",
-    "email": "jorge.ramirez@email.com",
-    "password": "jorgekey",
-    "carrito": []
-  },
-  {
-    "id": 8,
-    "nombre": "Elena Torres",
-    "email": "elena.torres@email.com",
-    "password": "elena123",
-    "carrito": []
-  },
-  {
-    "id": 9,
-    "nombre": "Miguel Ángel Ruiz",
-    "email": "miguel.ruiz@email.com",
-    "password": "mruizpass",
-    "carrito": []
-  },
-  {
-    "id": 10,
-    "nombre": "Carmen Morales",
-    "email": "carmen.morales@email.com",
-    "password": "carmensecure",
-    "carrito": []
-  },
-  {
-    "id": 11,
-    "nombre": "Alejandro Castro",
-    "email": "alejandro.castro@email.com",
-    "password": "acastro123",
-    "carrito": []
-  },
-  {
-    "id": 12,
-    "nombre": "Valeria Vargas",
-    "email": "valeria.vargas@email.com",
-    "password": "valepassword",
-    "carrito": []
-  },
-  {
-    "id": 13,
-    "nombre": "Mateo Silva",
-    "email": "mateo.silva@email.com",
-    "password": "mateosilva99",
-    "carrito": []
-  },
-  {
-    "id": 14,
-    "nombre": "Valentina Ortiz",
-    "email": "valentina.ortiz@email.com",
-    "password": "ortizvale",
-    "carrito": []
-  },
-  {
-    "id": 15,
-    "nombre": "Daniel Romero",
-    "email": "daniel.romero@email.com",
-    "password": "dromero123",
-    "carrito": []
-  },
-  {
-    "id": 16,
-    "nombre": "Paula Herrera",
-    "email": "paula.herrera@email.com",
-    "password": "paulaherrera",
-    "carrito": []
-  },
-  {
-    "id": 17,
-    "nombre": "Andrés Medina",
-    "email": "andres.medina@email.com",
-    "password": "medinapass",
-    "carrito": []
-  },
-  {
-    "id": 18,
-    "nombre": "Gabriela Rojas",
-    "email": "gabriela.rojas@email.com",
-    "password": "gabirojas",
-    "carrito": []
-  },
-  {
-    "id": 19,
-    "nombre": "Ricardo Navarro",
-    "email": "ricardo.navarro@email.com",
-    "password": "navarropass",
-    "carrito": []
-  },
-  {
-    "id": 20,
-    "nombre": "Daniela Cruz",
-    "email": "daniela.cruz@email.com",
-    "password": "cruzdaniela",
-    "carrito": []
+    "nombre": "Marcos Editor",
+    "email": "marcos.admin@tienda.com",
+    "password": "editorpass789",
+    "rol": "admin",
+    "discosAgregados": []
   }
 ]

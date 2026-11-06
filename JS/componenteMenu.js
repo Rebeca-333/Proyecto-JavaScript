@@ -18,10 +18,10 @@ class Menu extends HTMLElement{
                             <a href=""></a>
                         </nav>
                     </div>
-                    <div class="logo"><img src="" alt=""></div>
-                    <div class="usuario"><a><img src="" alt=""></a></div>
+                    <div class="logo"><a href="./index.html">Tienda<img src="" alt=""></a></div>
+                    <div class="usuario"><a href=""><img src="" alt=""></a></div>
                     <div class="carrito">
-                        <a href=""><img src="" alt=""></a><span>0</span>
+                        <a href="./carrito.html"><img src="" alt=""></a><span>0</span>
                     </div>
                     
                     <p>${contenido}</p>
