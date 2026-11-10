@@ -4,7 +4,7 @@ import { etiquetaProducto } from "./componenteProducto.js";
 let listaDiscos=[];
 let listaUsuarios=[];
 
-fetch("./discos.js")
+fetch("JS/JSON/discos.json")
     .then(respuesta=> respuesta.json())
     .then(discos=>{
         listaDiscos = discos;
@@ -13,9 +13,9 @@ fetch("./discos.js")
 //Pillamos los datos de discos.js y mostramos los Productos
 
 
-fetch("./usuarios.js")
+/*fetch("JS/JSON/usuarios.js")
     .then(respuesta=> respuesta.json())
-    .then(usuarios=>listaUsuarios = usuarios);
+    .then(usuarios=>listaUsuarios = usuarios);*/
 //Pillamos una lista de Usuarios para poder luego hacer el inicio de Sesion
 
 onload=()=>{
@@ -24,9 +24,14 @@ onload=()=>{
 
 function MostrarProductos(lista) {
     let contenedorProductos=document.getElementById("contenedorProductos");
+    contenedorProductos.innerHTML="";
     lista.forEach(disco => {
-        let etiqueta= document.createElement("app-menu");
-        etiquetasetAttribute("titulo",disco.titulo);
+        let etiqueta= document.createElement("app-producto");
+        etiqueta.setAttribute("idDisco",disco.id);
+        etiqueta.setAttribute("titulo",disco.titulo);
+        etiqueta.setAttribute("artista",disco.artista);
+        etiqueta.setAttribute("precio",disco.precio);
+        etiqueta.setAttribute("imagen",disco.imagen);
         contenedorProductos.appendChild(etiqueta);
     });
 

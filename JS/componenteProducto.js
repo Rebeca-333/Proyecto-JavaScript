@@ -3,13 +3,12 @@ class Producto extends HTMLElement{
         super()
     }
 
-    connectedCallBack(){
+    connectedCallback(){
         this.innerHTML=this.template;
     }
 
 
     get template(){
-        let contenido=this.getAttribute("texto");
         let idDisco =this.getAttribute("id");
         let titulo = this.getAttribute("titulo");
         let artista = this.getAttribute("artista");
@@ -18,18 +17,19 @@ class Producto extends HTMLElement{
         
 
         return `<div class="producto">
-                    <img src="" alt"" class="imagenDisco">
-                    <div class="descripcion">
-                        <p class="titulo"></p>
-                        <p class="artista"></p>
-                        <p class="precio"></p>
-                        <button type=button class="addCarrito" onclick="addACarrito()">Añadir al Carrito</button>
+                    <div class="producto-imagen">
+                        <img src="./imagenes/${imagen}" alt="discos" class="imagenDisco">
                     </div>
-                    <p>${contenido}</p>
+                    <div class="descripcion">
+                        <p class="titulo">${titulo}</p>
+                        <p class="artista">${artista}</p>
+                        <p class="precio">${precio}</p>
+                        <button type=button class="addCarrito" onclick="addACarrito(${idDisco})">Añadir al Carrito</button>
+                    </div>
                 </div>`;
     } 
     static get observedAttributes() { 
-        return ["texto"]; 
+        return ["id","titulo","artista","precio","imagen"]; 
     }  
         
     attributeChangedCallback() {

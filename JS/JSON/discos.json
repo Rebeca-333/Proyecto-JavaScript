@@ -5,7 +5,7 @@
     "artista": "Pink Floyd",
     "precio": 38.50,
     "stock": 10,
-    "imagen": "dark_side.jpg",
+    "imagen": "dark_side.png",
     "genero": "Rock",
     "fechaAgregado": "2026-01-10"
   },
@@ -255,7 +255,7 @@
     "artista": "Lana Del Rey",
     "precio": 31.00,
     "stock": 15,
-    "imagen": "born_to_die.jpg",
+    "imagen": "Lana_Del_Rey.jpg",
     "genero": "Pop",
     "fechaAgregado": "2026-03-12"
   },
