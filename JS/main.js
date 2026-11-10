@@ -22,11 +22,11 @@ onload=()=>{
 
 }
 
-function MostrarProductos(listaDiscos) {
+function MostrarProductos(lista) {
     let contenedorProductos=document.getElementById("contenedorProductos");
-    listaDiscos.forEach(disco => {
-        let etiqueta;
-        etiqueta.setAttribute("titulo",disco.titulo);
+    lista.forEach(disco => {
+        let etiqueta= document.createElement("app-menu");
+        etiquetasetAttribute("titulo",disco.titulo);
         contenedorProductos.appendChild(etiqueta);
     });
 
