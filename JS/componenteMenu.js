@@ -27,8 +27,8 @@ class Menu extends HTMLElement{
             usuarioElementos = `<a href="./login.html" title="Iniciar Sesión" class="enlace"><span class="material-symbols-outlined">login</span>Iniciar Sesión</a>`;
         } else if (usuarioActivo.rol === 'admin') {
             // En el caso de que el usuario Logueado sea un Administrador le aparecera esta opcion para poder acceder a su panel exclusivo
-            usuarioElementos = `<a href="./usuario.html">Panel Admin</a>
-                                <button id="btncerrarSesion" title="Cerrar Sesión">Cerrar Sesión (${usuarioActivo.nombre})</button>`;
+            usuarioElementos = `<a href="./usuario.html"><span class="material-symbols-outlined">admin_panel_settings</span>Panel Admin</a>
+                                <button id="btncerrarSesion" title="Cerrar Sesión"><span class="material-symbols-outlined">logout</span>Cerrar Sesión (${usuarioActivo.nombre})</button>`;
         } else {
             // En el caso de que el usuario Logueado sea un Cliente le aparecera la opcion para poder dirigirse a su perfil
             usuarioElementos = `<a href="./usuario.html"><span class="material-symbols-outlined">person</span>Mi Perfil (${usuarioActivo.nombre})</a>

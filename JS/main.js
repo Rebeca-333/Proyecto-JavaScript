@@ -78,12 +78,12 @@ function logeandoUsuario(evento){
     evento.preventDefault();
 
 
-    let nombreUsuario = document.getElementById("nombre").value;
-    let passwordUsuario = document.getElementById("password").value;
+    let nombreUsuario = document.getElementById("nombre");
+    let passwordUsuario = document.getElementById("password");
 
-    let UsuarioLogeado= listaUsuarios.find(usuario => usuario.nombre == nombreUsuario && usuario.password == passwordUsuario);
+    let UsuarioLogeado= listaUsuarios.find(usuario => usuario.nombre == nombreUsuario.value && usuario.password == passwordUsuario.value);
     if(!UsuarioLogeado){
-        alert("Nombre o/y Contraseña incorrecta")
+        passwordUsuario.insertAdjacentHTML("afterend","<p class='error'>Nombre o/y Contraseña incorrecta</p>")
     }else{
         localStorage.setItem('usuarioActivo', JSON.stringify(UsuarioLogeado));
         window.location.href="./index.html"; 
@@ -96,34 +96,47 @@ function creandoUsuario(evento){
     let errores= 0;
 
     let nombreUsuario = document.getElementById("nombre");
-    if(!nombreUsuario.value.test(/^(?=.*[A-Z])(?=.*\d).{6,}$/)){
-        nombreUsuario.insertAdjacentHTML("afterend","<p class=error>El nombre de usuario debe ser minimo 6 caracteres, tener una mayuscula y un numero</p>");
+    let nombre = nombreUsuario.value.trim();
+    if(!nombre.match(/^(?=.*[A-Z])(?=.*\d).{6,}$/) || nombre==""){
+        nombreUsuario.insertAdjacentHTML("afterend","<p class='error'>El nombre de usuario debe ser minimo 6 caracteres, tener una mayuscula y un numero o esta vacio</p>");
         errores++;
     }
-    let correoUsuario = document.getElementById("correo").value;
-    let passwordUsuario = document.getElementById("password").value;
-
-    let idUsuario;
-    if(listaUsuarios.length > 0){
-        let listaId=listaUsuarios.map(usuario => usuario.id);
-        
-        listaId.sort((a,b),b - a);
-
-        idUsuario = listaId[0]+1;
+    let correoUsuario = document.getElementById("correo");
+    let correo=correoUsuario.value.trim().toLowerCase();
+    if(!correo.match(/^\w+@\w+\.\w+$/) || correo==""){
+        correoUsuario.insertAdjacentHTML("afterend","<p class='error'>El formato del correo no es correcto o esta vacio</p>");
+        errores++;
     }
+
+    let passwordUsuario = document.getElementById("password");
+    if(!passwordUsuario.value.match(/^(?=.*[a-z])(?=.*[A-Z])(?=.*\\d)(?=.*[!@#$%^&*]).{8,}$/)|| passwordUsuario==""){
+        passwordUsuario.insertAdjacentHTML("afterend","<p class='error'>La contraseña debe tener minimo 8 caracteres, una mayuscula , una minuscula y simbolo(!@#$%^&*)</p>");
+        errores++;
+    }
+
+    
 
 
     let estaUsuarioRegistrado = listaUsuarios.find(usuario => usuario.correo == correoUsuario);
 
-    if(estaUsuarioRegistrado){
-        return console.log("Usuario Registrado");
-    }else{
+    if(errores <= 0){
+        if(estaUsuarioRegistrado){
+            return console.log("Usuario ya Registrado");
+        }else{
+            let idUsuario;
+            if(listaUsuarios.length > 0){
+                let listaId=listaUsuarios.map(usuario => usuario.id);
+                    
+                listaId.sort((a,b),b - a);
 
-        let UsuarioRegistrado = new Usuario(idUsuario,nombreUsuario.value,correoUsuario.value,passwordUsuario.value,"cliente");
+                idUsuario = listaId[0]+1;
+            }
+            let UsuarioRegistrado = new Usuario(idUsuario,nombreUsuario.value,correoUsuario.value,passwordUsuario.value,"cliente");
 
-        listaUsuarios.push(UsuarioRegistrado);
+            listaUsuarios.push(UsuarioRegistrado);
 
-        window.location.href="./registro.html";
+            window.location.href="./login.html";
+        }
     }
 }
 
