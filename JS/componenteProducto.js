@@ -14,6 +14,10 @@ class Producto extends HTMLElement{
         let artista = this.getAttribute("artista");
         let precio = this.getAttribute("precio");
         let imagen = this.getAttribute("imagen");
+        let stock_valor = this.getAttribute("stock_valor");
+        let stock_texto = this.getAttribute("stock_texto");
+        let stock_clase = this.getAttribute("stock_clase");
+
         
 
         return `<div class="producto">
@@ -23,13 +27,19 @@ class Producto extends HTMLElement{
                     <div class="descripcion">
                         <p class="titulo">${titulo}</p>
                         <p class="artista">${artista}</p>
-                        <p class="precio">${precio}</p>
-                        <button type=button class="addCarrito" onclick="addACarrito(${idDisco})">Añadir al Carrito</button>
+
+                        <span class="mensaje ${stock_clase} ">${stock_texto}</span>
+
+                        <p class="precio">${precio} €</p>
+                        
+                        <button type=button class="addCarrito" onclick="addACarrito(${idDisco})" ${stock_valor == 0 ? "disabled" : ""} >
+                        ${stock_valor == 0 ? "No disponible" : "Añadir al Carrito"}
+                        </button>
                     </div>
                 </div>`;
     } 
     static get observedAttributes() { 
-        return ["id","titulo","artista","precio","imagen"]; 
+        return ["id","titulo","artista","precio","imagen","stock-clase","stock-texto"]; 
     }  
         
     attributeChangedCallback() {

@@ -214,7 +214,7 @@
     "titulo": "Formula of Love: O+T=<3",
     "artista": "TWICE",
     "precio": 36.00,
-    "stock": 10,
+    "stock": 4,
     "imagen": "twice_formula.jpg",
     "genero": "Kpop",
     "fechaAgregado": "2026-03-03"
@@ -234,7 +234,7 @@
     "titulo": "Blade Runner (Original Soundtrack)",
     "artista": "Vangelis",
     "precio": 41.00,
-    "stock": 6,
+    "stock": 3,
     "imagen": "blade_runner.jpg",
     "genero": "Soundtrack",
     "fechaAgregado": "2026-03-08"

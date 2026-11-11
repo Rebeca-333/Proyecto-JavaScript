@@ -17,21 +17,39 @@ class Menu extends HTMLElement{
             `<a href="./tienda.html?genero=${encodeURIComponent(genero)}">${genero}</a>`
         ).join('');
 
+
+        let usuarioActivo = JSON.parse(localStorage.getItem("usuarioActivo"));
+
+        let usuarioElementos = "";
+
+        if (!usuarioActivo) {
+            // Cuando el usuario no esta logueado debera Iniciar Sesion 
+            usuarioElementos = `<a href="./login.html" title="Iniciar Sesión" class="enlace"><span class="material-symbols-outlined">login</span>Iniciar Sesión</a>`;
+        } else if (usuarioActivo.rol === 'admin') {
+            // En el caso de que el usuario Logueado sea un Administrador le aparecera esta opcion para poder acceder a su panel exclusivo
+            usuarioElementos = `<a href="./usuario.html">Panel Admin</a>
+                                <button id="btncerrarSesion" title="Cerrar Sesión">Cerrar Sesión (${usuarioActivo.nombre})</button>`;
+        } else {
+            // En el caso de que el usuario Logueado sea un Cliente le aparecera la opcion para poder dirigirse a su perfil
+            usuarioElementos = `<a href="./usuario.html"><span class="material-symbols-outlined">person</span>Mi Perfil (${usuarioActivo.nombre})</a>
+                                <button id="btncerrarSesion" title="Cerrar Sesión"><span class="material-symbols-outlined">logout</span>Cerrar Sesión</button>`;
+        }
+
         let linksCatalogo = `
-            <div class="dropdown">
-                <a href="./tienda.html" class="dropbtn">Discos ▾</a>
-                <div class="dropdown-content mega-dropdown">
-                    <div class="dropdown-section">
-                        <span class="dropdown-title">Catálogo</span>
+            <div class="despegable">
+                <a href="./tienda.html" class="despegablebtn">Discos ▾</a>
+                <div class="despegable-contenido mega-despegable">
+                    <div class="despegable-seccion">
+                        <span class="despegable-titulo">Catálogo</span>
                         <a href="./tienda.html">Catálogo Completo</a>
                         <a href="./tienda.html?filtro=novedades">Novedades</a>
                         <a href="./tienda.html?filtro=ofertas">Ofertas</a>
                     </div>
 
-                    <div class="dropdown-divider"></div>
+                    <div class="despegable-divisor"></div>
 
-                    <div class="dropdown-section">
-                        <span class="dropdown-title">Géneros</span>
+                    <div class="despegable-seccion">
+                        <span class="despegable-titulo">Géneros</span>
                         ${despegableGeneros}
                     </div>
                 </div>
@@ -45,11 +63,13 @@ class Menu extends HTMLElement{
                         </nav>
                     </div>
                     <div class="logo"><a href="./index.html"><img src="./imagenes/Logo.png" alt="logo" class="logo"></a></div>
-                    <div class="usuario">
-                        <a href="./login.html" class="enlace-login"><span class="material-symbols-outlined">person</span><span>Iniciar Sesion</span></a>
-                    </div>
-                    <div class="carrito">
-                        <a href="./carrito.html"><span class="material-symbols-outlined">shopping_cart</span></a><span>0</span>
+                    <div class="elementos_usuarioYcarrito">
+                        <div class="usuario">
+                            ${usuarioElementos}
+                        </div>
+                        <div class="carrito">
+                            <a href="./carrito.html"><span class="material-symbols-outlined">shopping_cart</span></a><span>0</span>
+                        </div>
                     </div>
                 </div>`;
                 

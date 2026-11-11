@@ -6,17 +6,35 @@ export class Disco {
         this.titulo = titulo;
         this.artista = artista;
         this.precio = precio;
-        this.stock = stock; 
+        this.stock = stock; //importante para medir 
         this.imagen = imagen;
         this.genero = genero; //para filtrar  
         this.fechaAgregado = fechaAgregado;  //para filtrar                    
     }
 
-    aplicarDescuento(porcentaje){}
+    hayStock(cantidadMinima = 1) {
+        return this.stock >= cantidadMinima;
+    }
+    
+    modificarStock(cantidad){
+        if(this.hayStock(cantidad)){
+            this.stock -=cantidad;
+            return true;
+        }
+        else{
+            return false;
+        }
+    }
 
-    modificarStock(cantidad){}
-
-    obtenerDetalles(){}
+    obtenerEstadoStock() {
+        if (this.stock == 0) {
+            return { texto: "Agotado", clase: "mensaje-rojo" };
+        } else if (this.stock < 5) {
+            return { texto: `¡Últimas unidades! (${this.stock} disponibles)`, clase: "mensaje-amarillo" };
+        } else {
+            return { texto: "Disponible", clase: "mensaje-verde" };
+        }
+    }
 }
 
 //Clase Usuario para establecer los atributos del objeto usuarios(Necesario para el Registro y Login sobretodo)
@@ -31,13 +49,22 @@ export class Usuario {
 
     }
     
-    iniciarSesion(emailInput, passwordInput){}
 
-    agregarAlCarrito(disco){}
+    agregarAlCarrito(disco){
+        let discoElegido= this.carrito.find(producto => producto.id==disco.id);
+        //Comprobamos que el disco añadido existe dentro del carrito o no 
+        if(discoElegido){
+            discoElegido.cantidad=(itemExistente.cantidad || 1) + 1;
+        }else{
+            this.carrito.push({ ...disco, cantidad: 1 });
+        }
+    }
 
     calcularTotalCarrito(){}
 
-    mostrarCarrito(){}
+    mostrarCarrito(){
+        return this.carrito;
+    }
 }
 
 export class Administrador extends Usuario{

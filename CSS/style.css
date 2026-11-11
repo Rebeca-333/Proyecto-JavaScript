@@ -1,195 +1,134 @@
-/* ========================================== */
-/* ESTILOS DE LA BARRA DE NAVEGACIÓN (MENÚ)   */
-/* ========================================== */
-.menu {
+/* ==========================================
+   1. ESTILOS GENERALES Y RESET
+   ========================================== */
+* {
+    box-sizing: border-box;
+}
 
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 15px 35px;
-    background-color: #111111;
+body {
+    background-color: #121212;
     color: #ffffff;
-    position: sticky;
-    top: 0;
-    z-index: 1000;
-    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+    font-family: sans-serif;
+    margin: 0;
+    padding: 0;
 }
-
-/* Enlaces y navegación */
-.menu .enlaces nav {
-    display: flex;
-    gap: 25px;
-    align-items: center;
-}
-
-.menu .enlaces a {
-    color: #cccccc;
-    text-decoration: none;
-    font-weight: 500;
-    font-size: 0.95rem;
-    transition: color 0.2s ease;
-}
-
-.menu .enlaces a:hover {
-    color: #ffffff;
-}
-
-/* Logo de la tienda */
-.menu .logo {
-    display: flex;
-    align-items: center;
-}
-
-.menu .logo img.logo {
-    height: 45px; /* Ajusta este valor según el tamaño real de tu imagen de logo */
-    object-fit: contain;
-}
-
-/* Sección de usuario (Login / Cerrar Sesión / Perfil) */
-.menu .usuario a {
-    color: #ffffff;
-    text-decoration: none;
-    font-weight: 600;
-    font-size: 0.9rem;
-    background-color: #222222;
-    padding: 8px 14px;
-    border-radius: 6px;
-    border: 1px solid #333333;
-    transition: background-color 0.2s ease, border-color 0.2s ease;
-}
-
-.menu .usuario a:hover {
-    background-color: #ff3366;
-    border-color: #ff3366;
-}
-
-/* Sección del carrito */
-.menu .carrito {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    position: relative;
-}
-
-.menu .carrito img {
-    width: 26px;
-    height: 26px;
-    object-fit: contain;
-    filter: invert(1); /* Convierte el icono a blanco si es oscuro */
-}
-
-.menu .carrito span {
-    background-color: #ff3366;
-    color: #ffffff;
-    font-size: 0.75rem;
-    font-weight: 700;
-    padding: 2px 6px;
-    border-radius: 50%;
-    min-width: 18px;
-    text-align: center;
-}
-
 
 /* ==========================================
-   ESTILOS PARA EL WEB COMPONENT <app-menu>
+   2. ESTILOS PARA EL WEB COMPONENT <app-menu>
    ========================================== */
-
-/* 1. Asegurar que el componente ocupe todo el ancho */
 app-menu {
     display: block;
     width: 100%;
-    background-color: #1a1a1a; /* Fondo general de la barra de navegación */
-    box-shadow: 0 2px 5px rgba(0,0,0,0.3);
+    background-color: #1a1a1a;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
     position: relative;
     z-index: 1000;
 }
 
-/* 2. Contenedor principal flexbox del menú */
 .menu {
-    display: flex;
-    justify-content: space-between;
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
     align-items: center;
-    max-width: 1200px;
-    margin: 0 auto;
-    padding: 0 20px;
-    height: 70px;
+    padding: 12px 30px;
+    background-color: #1a1a1a;
+    color: #ffffff;
+    position: relative;
 }
 
-/* 3. Estilos del logo */
-.logo img.logo {
-    height: 45px;
-    object-fit: contain;
+/* Columna 1: Enlaces a la izquierda */
+.enlaces {
+    justify-self: start;
 }
 
-/* 4. Enlaces de navegación generales */
 .enlaces nav {
     display: flex;
     gap: 20px;
     align-items: center;
 }
 
+/* Columna 2: Logo perfectamente centrado */
+.menu > .logo {
+    justify-self: center;
+}
+
+.logo img.logo {
+    height: 85px;
+    border-radius: 25px;
+    object-fit: contain;
+    display: block;
+    transition: transform 0.2s ease;
+}
+
+.logo img.logo:hover {
+    transform: scale(1.05);
+}
+
+/* Estilos unificados para enlaces, iconos y botón de cerrar sesión */
 .enlaces nav a, 
 .usuario a, 
-.carrito a {
+.carrito a,
+#btncerrarSesion {
     color: #ffffff;
     text-decoration: none;
-    font-family: sans-serif;
     font-size: 15px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-family: inherit;
     transition: color 0.2s ease;
 }
 
 .enlaces nav a:hover, 
 .usuario a:hover, 
-.carrito a:hover {
-    color: #ff4757; /* Color de realce al pasar el ratón */
+.carrito a:hover,
+#btncerrarSesion:hover {
+    color: #ff4757;
 }
 
 /* ==========================================
-   LÓGICA DEL MENÚ DESPLEGABLE (DROPDOWN)
+   3. MENÚ DESPLEGABLE 
    ========================================== */
-
-.dropdown {
+.despegable {
     position: relative;
     display: inline-block;
 }
 
-.dropbtn {
+.despegablebtn {
     cursor: pointer;
     padding: 10px 0;
 }
 
-/* Contenido desplegable (Oculto por defecto) */
-.dropdown-content {
-    display: none; /* ¡Clave! Lo oculta hasta que se hace hover */
+/* Contenido oculto por defecto */
+.despegable-contenido {
+    display: none; 
     position: absolute;
     top: 100%;
     left: 0;
     background-color: #222222;
     min-width: 220px;
-    box-shadow: 0px 8px 16px rgba(0,0,0,0.4);
+    box-shadow: 0px 8px 16px rgba(0, 0, 0, 0.4);
     border-radius: 4px;
     padding: 12px 0;
     z-index: 10;
 }
 
-/* Mostrar el desplegable al pasar el ratón por encima del contenedor */
-.dropdown:hover .dropdown-content {
+/* Mostrar al hacer hover */
+.despegable:hover .despegable-contenido {
     display: block;
 }
 
-/* ==========================================
-   ESTRUCTURA DEL MEGA-MENÚ Y SECCIONES
-   ========================================== */
-
-.mega-dropdown {
-    width: 260px; /* Ancho cómodo para listar categorías y géneros */
+.mega-despegable {
+    width: 260px;
 }
 
-.dropdown-section {
+.despegable-seccion {
     padding: 0 15px;
 }
 
-.dropdown-title {
+.despegable-titulo {
     display: block;
     font-size: 12px;
     text-transform: uppercase;
@@ -199,8 +138,8 @@ app-menu {
     letter-spacing: 0.5px;
 }
 
-/* Enlaces dentro del menú desplegable */
-.dropdown-content a {
+/* Enlaces dentro del desplegable */
+.despegable-contenido a {
     color: #dddddd;
     padding: 6px 10px;
     text-decoration: none;
@@ -210,38 +149,46 @@ app-menu {
     transition: background 0.2s, color 0.2s;
 }
 
-.dropdown-content a:hover {
+.despegable-contenido a:hover {
     background-color: #333333;
     color: #ffffff;
 }
 
-/* Línea divisoria entre Catálogo y Géneros */
-.dropdown-divider {
+/* Línea divisoria */
+.despegable-divisor {
     height: 1px;
     background-color: #333333;
     margin: 10px 15px;
 }
 
 /* ==========================================
-   USUARIO Y CARRITO
+   4. USUARIO Y CARRITO EN LA NAVBAR (Columna 3)
    ========================================== */
-.usuario, .carrito {
+.elementos_usuarioYcarrito {
+    justify-self: end;
     display: flex;
     align-items: center;
-    gap: 8px;
+    gap: 20px; /* Espacio limpio entre el usuario/cerrar sesión y el carrito */
 }
 
-.link-icono {
+.usuario {
+    grid-column: 3;
+    justify-self: end;
     display: flex;
     align-items: center;
-    gap: 5px;
+    gap: 15px;
+    margin-right: 45px; /* Deja espacio exacto para el icono del carrito */
 }
 
 .carrito {
+    grid-column: 3;
+    justify-self: end;
+    display: flex;
+    align-items: center;
     position: relative;
 }
 
-#contador-carrito {
+.carrito span:not(.material-symbols-outlined) {
     background-color: #ff4757;
     color: white;
     font-size: 11px;
@@ -251,6 +198,95 @@ app-menu {
     position: absolute;
     top: -8px;
     right: -10px;
+}
+
+/* ==========================================
+   5. PÁGINAS DE AUTENTICACIÓN (LOGIN / REGISTRO)
+   ========================================== */
+.contenedor-autentificacion {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: calc(100vh - 70px);
+    padding: 20px;
+}
+
+.card-autentificacion {
+    background-color: #1e1e1e;
+    padding: 40px;
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+    width: 100%;
+    max-width: 400px;
+}
+
+.card-autentificacion h2 {
+    margin-top: 0;
+    margin-bottom: 24px;
+    font-size: 24px;
+    text-align: center;
+    color: #ffffff;
+}
+
+.formulario-grupo {
+    margin-bottom: 20px;
+}
+
+.formulario-grupo label {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 14px;
+    color: #bbbbbb;
+}
+
+.formulario-grupo input {
+    width: 100%;
+    padding: 12px;
+    border-radius: 4px;
+    border: 1px solid #333333;
+    background-color: #2a2a2a;
+    color: #ffffff;
+    font-size: 14px;
+    box-sizing: border-box;
+}
+
+.formulario-grupo input:focus {
+    outline: none;
+    border-color: #ff4757;
+}
+
+.btn-autentificacion {
+    width: 100%;
+    padding: 12px;
+    background-color: #ff4757;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.2s;
+    margin-top: 10px;
+}
+
+.btn-autentificacion:hover {
+    background-color: #ff6b81;
+}
+
+.cambiar-autentificacion {
+    text-align: center;
+    margin-top: 20px;
+    font-size: 14px;
+    color: #888888;
+}
+
+.cambiar-autentificacion a {
+    color: #ff4757;
+    text-decoration: none;
+}
+
+.cambiar-autentificacion a:hover {
+    text-decoration: underline;
 }
 
 /* ========================================== */
@@ -364,4 +400,48 @@ app-menu {
 
 .descripcion .addCarrito:active {
     transform: scale(0.98);
+}
+
+/* Estilo para el botón cuando el producto está sin stock */
+.descripcion .addCarrito:disabled {
+    background-color: #333333;
+    color: #777777;
+    cursor: not-allowed;
+    border: 1px solid #444444;
+}
+
+.descripcion .addCarrito:disabled:hover {
+    background-color: #333333; /* Evita que cambie de color al pasar el ratón si está desactivado */
+}
+
+/* ==========================================
+   ESTADOS DE STOCK Y MENSAJE
+   ========================================== */
+.mensaje {
+    display: inline-block;
+    font-size: 11px;
+    padding: 5px 10px;
+    border-radius: 4px;
+    margin-bottom: 12px;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* Verde: Stock disponible */
+.mensaje-verde { 
+    background-color: #2ecc71; 
+    color: #ffffff; 
+}
+
+/* Amarillo: Últimas unidades */
+.mensaje-amarillo { 
+    background-color: #f1c40f; 
+    color: #111111; 
+}
+
+/* Rojo: Agotado */
+.mensaje-rojo { 
+    background-color: #e74c3c; 
+    color: #ffffff; 
 }

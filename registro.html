@@ -9,11 +9,28 @@
     <script type="module" src="./JS/main.js"></script>
 </head>
 <body>
-    <form action="" method="get">
-        <label for="nombre">Nombre:</label><input type="text" name="nombre" id="nombre"><br><br>
-        <label for="password">Contraseña</label><input type="password" name="password" id="password"><br><br>
-        <label for="correo">Correo Electronico</label><input type="email" name="correo" id="correo"><br><br>
-        <button id="registro">Registrarse</button>
-    </form>
+    <main class="contenedor-autentificacion">
+        <div class="card-autentificacion">
+            <h2>Crear Cuenta</h2>
+            <form id="formulario-registro">
+                
+                <div class="formulario-grupo">
+                    <label for="nombre">Nombre de Usuario:</label><input type="text" name="nombre" id="nombre">
+                </div>
+                <div class="formulario-grupo">
+                    <label for="correo">Correo Electronico : </label><input type="email" name="correo" id="correo">
+                </div>
+                <div class="formulario-grupo">
+                    <label for="password">Contraseña:</label><input type="password" name="password" id="password">
+                </div>
+                
+                <button type="submit" id="registrar" class="btn-autentificacion">Registrarse</button>
+
+            </form>
+            <p class="cambiar-autentificacion">
+                ¿Ya tienes una cuenta? <a href="./login.html">Inicia sesión</a>
+            </p>
+        </div>
+    </main>        
 </body>
 </html>
