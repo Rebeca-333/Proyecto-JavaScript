@@ -29,7 +29,7 @@ export class Disco {
     obtenerEstadoStock() {
         if (this.stock == 0) {
             return { texto: "Agotado", clase: "mensaje-rojo" };
-        } else if (this.stock < 5) {
+        } else if (this.stock <= 5) {
             return { texto: `¡Últimas unidades! (${this.stock} disponibles)`, clase: "mensaje-amarillo" };
         } else {
             return { texto: "Disponible", clase: "mensaje-verde" };

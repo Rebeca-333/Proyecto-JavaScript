@@ -20,9 +20,17 @@ fetch("JS/JSON/usuarios.json")
 //Pillamos una lista de UsuarlistaUsuariosios para poder luego hacer el inicio de Sesion
 
 onload=()=>{
+    //Cargamos las funciones para el login , registro y cierre de sesion del usuario
     document.getElementById("formulario-login")?.addEventListener("submit",logeandoUsuario);
     document.getElementById("formulario-registro")?.addEventListener("submit",creandoUsuario);
     document.getElementById("btncerrarSesion")?.addEventListener("click",cerrarSesion);
+
+    //Cargamos la funciones de filtrado de los discos 
+    document.getElementsByName("genero").forEach((checkbox) => {
+        checkbox.addEventListener("change", filtrarPorGenero);
+    });
+    document.getElementsByName("novedad")[0].addEventListener("change",filtrarPorNovedad);
+    document.getElementsByName("ultimasUnidades")[0].addEventListener("change",ofertasUltimasUnidades);
 }
 
 /*Aqui se encuentran las funciones que serviran para el filtrado de discos */
@@ -62,20 +70,44 @@ function MostrarProductos(lista) {
     });
 
 }
+//filtros para la lista de productos 
+function filtrarPorGenero() {
+    let checkboxesGenero = [...document.getElementsByName("genero")];
+    let generosSeleccionados= checkboxesGenero.filter(checkbox => checkbox.checked).map(checkbox => checkbox.value);
+    if(generosSeleccionados.length > 0){
+        let listaFiltrada = listaDiscos.filter(disco => generosSeleccionados.includes(disco.genero));
+        MostrarProductos(listaFiltrada);
+    }else{
+        MostrarProductos(listaDiscos);
+    }
+    
+}
 
-function filtrarPorGenero(idDisco) {}
+function filtrarPorNovedad() {
+    if (document.getElementsByName("novedad")[0].checked) {
+        let listaporNovedad =[...listaDiscos].sort((a,b) => new Date(b.fechaAgregado) - new Date(a.fechaAgregado));
+        MostrarProductos(listaporNovedad);
+    }else{
+        MostrarProductos(listaDiscos);
+    }
+}
 
-function filtrarPorNovedad(idDisco) {}
+function ofertasUltimasUnidades() {
+    if (document.getElementsByName("ultimasUnidades")[0].checked) {
+        let listaporUltimasUnidades = listaDiscos.filter(disco => disco.stock <= 5);
+        MostrarProductos(listaporUltimasUnidades);
+    }else{
+        MostrarProductos(listaDiscos);
+    }
+}
 
-function filtrarPorAntigüedad(idDisco) {}
-
-function ofertasUltimasUnidades(idDisco) {}
+//funciones extras para filtrado desde menu 
 
 
 //funciones para el Login y el registro
 
-function logeandoUsuario(evento){
-    evento.preventDefault();
+function logeandoUsuario(evento){ 
+    evento.preventDefault(); //evitamos que el evento del boton submit se ejecute 
 
 
     let nombreUsuario = document.getElementById("nombre");
@@ -84,14 +116,16 @@ function logeandoUsuario(evento){
     let UsuarioLogeado= listaUsuarios.find(usuario => usuario.nombre == nombreUsuario.value && usuario.password == passwordUsuario.value);
     if(!UsuarioLogeado){
         passwordUsuario.insertAdjacentHTML("afterend","<p class='error'>Nombre o/y Contraseña incorrecta</p>")
+        //indicamos error por no coincidir con el usuario al hacer find 
     }else{
         localStorage.setItem('usuarioActivo', JSON.stringify(UsuarioLogeado));
         window.location.href="./index.html"; 
+        //Usando window para redirigir al usuario a la pagina principal  
     }   
 }
 
 function creandoUsuario(evento){
-    evento.preventDefault();
+    evento.preventDefault();//evitamos que el evento del boton submit se ejecute 
 
     let errores= 0;
 
@@ -114,33 +148,32 @@ function creandoUsuario(evento){
         errores++;
     }
 
-    
-
+    //Comprobamos el formato del nombre , correo y contraseña para la creacion del usuario 
 
     let estaUsuarioRegistrado = listaUsuarios.find(usuario => usuario.correo == correoUsuario);
-
+    //comprobamos si el usuario esta ya registrado usando el correo , sera lo que identifique que no haya dos usuarios con el mismo
     if(errores <= 0){
         if(estaUsuarioRegistrado){
             return console.log("Usuario ya Registrado");
         }else{
-            let idUsuario;
+            let idUsuario; // para poder hacer el registro del usuario generamos la id a partir del ultimo usuario registrado
             if(listaUsuarios.length > 0){
-                let listaId=listaUsuarios.map(usuario => usuario.id);
+                let listaId=listaUsuarios.map(usuario => usuario.id);//mapeamos las lista de id ya usados 
                     
-                listaId.sort((a,b),b - a);
+                listaId.sort((a,b),b - a);//ordenamos la lista para ordenarlo de mayor a menor
 
-                idUsuario = listaId[0]+1;
+                idUsuario = listaId[0]+1;//y sumamos 1 al primer numero (seria el numero mas alto de id en la lista de usuarios)
             }
             let UsuarioRegistrado = new Usuario(idUsuario,nombreUsuario.value,correoUsuario.value,passwordUsuario.value,"cliente");
-
+            
             listaUsuarios.push(UsuarioRegistrado);
-
-            window.location.href="./login.html";
+            //añadimos el usuario registrado a la lista de usuarios 
+            window.location.href="./login.html";//redirigimos al login inmediatamente para que el usuario se loguee
         }
     }
 }
 
 function cerrarSesion(){
-    localStorage.removeItem("usuarioActivo");
-    window.location.href="./index.html"
+    localStorage.removeItem("usuarioActivo"); //eliminamos en el localstorage que el usuario esta activo 
+    window.location.href="./index.html" // rdirigimos el usuario al index , tendra que mostrar sin ningun usuario logueado
 }

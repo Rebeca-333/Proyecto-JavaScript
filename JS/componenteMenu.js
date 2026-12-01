@@ -14,11 +14,12 @@ class Menu extends HTMLElement{
         ];
 
         let despegableGeneros = generosPermitidos.map(genero => 
-            `<a href="./tienda.html?genero=${encodeURIComponent(genero)}">${genero}</a>`
+            `<a href="./tienda.html?genero=${genero}">${genero}</a>`
         ).join('');
-
+        //A partir de una lista de generos dentro del codigo se mapea y se hace que se generen varios links a  la lista de discos filtrada por genero 
 
         let usuarioActivo = JSON.parse(localStorage.getItem("usuarioActivo"));
+        //pillamos desde el localstorage el usuario activo 
 
         let usuarioElementos = "";
 
@@ -34,7 +35,7 @@ class Menu extends HTMLElement{
             usuarioElementos = `<a href="./usuario.html"><span class="material-symbols-outlined">person</span>Mi Perfil (${usuarioActivo.nombre})</a>
                                 <button id="btncerrarSesion" title="Cerrar Sesión"><span class="material-symbols-outlined">logout</span>Cerrar Sesión</button>`;
         }
-
+        //El menu despegable con los links al catalogo 
         let linksCatalogo = `
             <div class="despegable">
                 <a href="./tienda.html" class="despegablebtn">Discos ▾</a>

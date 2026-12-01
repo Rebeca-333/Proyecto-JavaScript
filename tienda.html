@@ -9,7 +9,54 @@
     <script type="module" src="./JS/main.js"></script>
 </head>
 <body>
-    <app-menu></app-menu>
-    <div id="contenedorProductos"></div>
+    <header>
+        <app-menu></app-menu>
+    </header>
+    <main>
+        <div class="controles-tienda">
+            <details class="filtro-desplegable">
+                <summary class="filtro-titulo">Géneros</summary>
+                <div class="filtro-opciones">
+                    <label class="opcion-checkbox">
+                        <input type="checkbox" name="genero" value="Rock"> Rock
+                    </label>
+                    <label class="opcion-checkbox">
+                        <input type="checkbox" name="genero" value="Metal"> Metal
+                    </label>
+                    <label class="opcion-checkbox">
+                        <input type="checkbox" name="genero" value="Pop"> Pop
+                    </label>
+                    <label class="opcion-checkbox">
+                        <input type="checkbox" name="genero" value="Kpop"> K-pop
+                    </label>
+                    <label class="opcion-checkbox">
+                        <input type="checkbox" name="genero" value="Hip-hop"> Hip-Hop
+                    </label>
+                    <label class="opcion-checkbox">
+                        <input type="checkbox" name="genero" value="Soundtrack"> Soundtrack
+                    </label>
+                    <label class="opcion-checkbox">
+                        <input type="checkbox" name="genero" value="Electronica"> Electrónica
+                    </label>
+                    <label class="opcion-checkbox">
+                        <input type="checkbox" name="genero" value="Vocaloid"> Vocaloid
+                    </label>
+                    
+                </div>
+            </details>
+            <div class="filtros-generales">
+                <label class="opcion-checkbox pill-checkbox">
+                    <input type="checkbox" name="novedad" value="novedades"> Novedades
+                </label>
+                <label class="opcion-checkbox pill-checkbox">
+                    <input type="checkbox" name="ultimasUnidades" value="stock-bajo"> Ofertas / Stock bajo
+                </label>
+            </div>
+        </div>
+        <div id="contenedorProductos"></div>
+    </main>
+    <footer></footer>
+    
+    
 </body>
 </html>

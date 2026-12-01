@@ -9,14 +9,14 @@ class Producto extends HTMLElement{
 
 
     get template(){
-        let idDisco =this.getAttribute("id");
+        let idDisco =this.getAttribute("id");//lo necesitare para cuando programar el boton y asi añardir el disco por la id al carrito
         let titulo = this.getAttribute("titulo");
         let artista = this.getAttribute("artista");
         let precio = this.getAttribute("precio");
         let imagen = this.getAttribute("imagen");
         let stock_valor = this.getAttribute("stock_valor");
-        let stock_texto = this.getAttribute("stock_texto");
-        let stock_clase = this.getAttribute("stock_clase");
+        let stock_texto = this.getAttribute("stock_texto");//Este texto de sotck indica e informa al cliente la disponibilidad del disco 
+        let stock_clase = this.getAttribute("stock_clase");//para indicar la clase del texto y cambiar el estilo 
 
         
 
@@ -36,7 +36,9 @@ class Producto extends HTMLElement{
                         ${stock_valor == 0 ? "No disponible" : "Añadir al Carrito"}
                         </button>
                     </div>
-                </div>`;
+                </div>`; 
+                /*Para el boton he puesto dentro de la linea que en el caso de que no haya 
+                stock el boton se desabilite y por tanto no se pueda pulsar y que ponga el mensaje de no disponible*/
     } 
     static get observedAttributes() { 
         return ["id","titulo","artista","precio","imagen","stock-clase","stock-texto"]; 

@@ -445,3 +445,129 @@ app-menu {
     background-color: #e74c3c; 
     color: #ffffff; 
 }
+
+/* ==========================================
+   6. FILTROS DE PRODUCTOS
+   ========================================== */
+
+.controles-tienda {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px;
+    margin: 20px 10px;
+    position: relative;
+}
+
+.filtro-desplegable {
+    position: relative;
+    width: 210px;
+    user-select: none;
+}
+
+.filtro-titulo {
+    background-color: #181818;
+    color: #ffffff;
+    padding: 10px 15px;
+    border: 1px solid #333333;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: bold;
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: border-color 0.2s, background-color 0.2s;
+}
+
+.filtro-titulo::-webkit-details-marker {
+    display: none;
+}
+
+.filtro-titulo:hover {
+    border-color: #1db954;
+}
+
+.filtro-titulo::after {
+    content: "▼";
+    font-size: 10px;
+    transition: transform 0.2s ease;
+}
+
+.filtro-desplegable[open] .filtro-titulo {
+    border-color: #1db954;
+    background-color: #202020;
+}
+
+.filtro-desplegable[open] .filtro-titulo::after {
+    transform: rotate(180deg);
+}
+
+.filtro-opciones {
+    position: absolute;
+    top: calc(100% + 6px);
+    left: 0;
+    width: 100%;
+    max-height: 260px;
+    overflow-y: auto;
+    background-color: #181818;
+    border: 1px solid #333333;
+    border-radius: 6px;
+    padding: 8px;
+    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.65);
+    z-index: 100;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.opcion-checkbox {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #e0e0e0;
+    font-size: 14px;
+    cursor: pointer;
+    padding: 6px 8px;
+    border-radius: 4px;
+    transition: background-color 0.2s, color 0.2s, border-color 0.2s;
+    user-select: none;
+}
+
+.opcion-checkbox:hover {
+    background-color: #282828;
+    color: #ffffff;
+}
+
+.opcion-checkbox input[type="checkbox"] {
+    accent-color: #1db954;
+    width: 16px;
+    height: 16px;
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+.filtros-generales {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+}
+
+.pill-checkbox {
+    background-color: #181818;
+    border: 1px solid #333333;
+    border-radius: 6px;
+    padding: 9px 14px;
+}
+
+.pill-checkbox:hover {
+    border-color: #1db954;
+}
+
+.pill-checkbox:has(input[type="checkbox"]:checked) {
+    border-color: #1db954;
+    background-color: #1c2b21;
+    color: #ffffff;
+}
