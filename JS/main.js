@@ -31,6 +31,9 @@ onload=()=>{
     });
     document.getElementsByName("novedad")[0].addEventListener("change",filtrarPorNovedad);
     document.getElementsByName("ultimasUnidades")[0].addEventListener("change",ofertasUltimasUnidades);
+    document.querySelectorAll(".enlaceDiscos").forEach((enlace) => {
+        enlace.addEventListener("click", filtrardesdeMenu);
+    });
 }
 
 /*Aqui se encuentran las funciones que serviran para el filtrado de discos */
@@ -102,7 +105,31 @@ function ofertasUltimasUnidades() {
 }
 
 //funciones extras para filtrado desde menu 
+function filtrardesdeMenu(evento) {
+    evento.preventDefault();
+    let enlacesDiscos =[...document.querySelectorAll(".enlaceDiscos")];
+    let enlaceSeleccionado = this.getAttribute("name");
+    if(enlaceSeleccionado == "catalogo"){
+        enlacesDiscos.forEach(enlace => {
+            enlace.checked = false;
+        });
+    }else if (enlaceSeleccionado == "novedades") {
+        let checkboxnovedad = document.getElementsByName("novedad")[0];
+        checkboxnovedad.checked = true;
+        filtrarPorNovedad();
+    } else if (enlaceSeleccionado == "ofertas") {
+        let checkboxofertas = document.getElementsByName("ultimasUnidades")[0];
+        checkboxofertas.checked = true;
+        ofertasUltimasUnidades();
+    } else {
+        let checkboxesGenero = [...document.getElementsByName("genero")];
+        checkboxesGenero.forEach(checkbox => {
+            checkbox.checked = (checkbox.value == enlaceSeleccionado);
+        });
+       filtrarPorGenero();
+    }
 
+}
 
 //funciones para el Login y el registro
 

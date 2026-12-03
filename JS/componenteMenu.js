@@ -14,7 +14,7 @@ class Menu extends HTMLElement{
         ];
 
         let despegableGeneros = generosPermitidos.map(genero => 
-            `<a href="./tienda.html?genero=${genero}">${genero}</a>`
+            `<a href="./tienda.html" class="enlaceDiscos" name="${genero}">${genero}</a>`
         ).join('');
         //A partir de una lista de generos dentro del codigo se mapea y se hace que se generen varios links a  la lista de discos filtrada por genero 
 
@@ -42,9 +42,9 @@ class Menu extends HTMLElement{
                 <div class="despegable-contenido mega-despegable">
                     <div class="despegable-seccion">
                         <span class="despegable-titulo">Catálogo</span>
-                        <a href="./tienda.html">Catálogo Completo</a>
-                        <a href="./tienda.html?filtro=novedades">Novedades</a>
-                        <a href="./tienda.html?filtro=ofertas">Ofertas</a>
+                        <a href="./tienda.html" class="enlaceDiscos" name="catalogo">Catálogo Completo</a>
+                        <a href="./tienda.html" class="enlaceDiscos" name="novedades">Novedades</a>
+                        <a href="./tienda.html" class="enlaceDiscos" name="ofertas">Ofertas</a>
                     </div>
 
                     <div class="despegable-divisor"></div>
