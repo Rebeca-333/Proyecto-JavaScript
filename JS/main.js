@@ -1,6 +1,7 @@
 import { etiquetaMenu } from "./componenteMenu.js";
 import { etiquetaProducto } from "./componenteProducto.js";
 import { etiquetaProductoDetalle } from "./componenteProductoDetalle.js";
+import { etiquetaPerfil } from "./componentePerfil.js";
 import { Disco ,Usuario, Administrador} from "./clases.js";
 
 
