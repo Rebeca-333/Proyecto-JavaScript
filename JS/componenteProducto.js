@@ -9,7 +9,7 @@ class Producto extends HTMLElement{
 
 
     get template(){
-        let idDisco =this.getAttribute("id");//lo necesitare para cuando programar el boton y asi añardir el disco por la id al carrito
+        let idDisco =this.getAttribute("iddisco");//lo necesitare para cuando programar el boton y asi añardir el disco por la id al carrito
         let titulo = this.getAttribute("titulo");
         let artista = this.getAttribute("artista");
         let precio = this.getAttribute("precio");
@@ -21,19 +21,21 @@ class Producto extends HTMLElement{
         
 
         return `<div class="producto">
-                    <div class="producto-imagen">
-                        <img src="./imagenes/${imagen}" alt="discos" class="imagenDisco">
-                    </div>
+                    <a href="./detalle.html" class="enlace-producto" onclick="guardarIdDisco(${idDisco})">
+                        <div class="producto-imagen">
+                            <img src="./imagenes/${imagen}" alt="discos" class="imagenDisco">
+                        </div>
+                        <div class="descripcion">
+                            <p class="titulo">${titulo}</p>
+                            <p class="artista">${artista}</p>
+                        </div>
+                    </a>
                     <div class="descripcion">
-                        <p class="titulo">${titulo}</p>
-                        <p class="artista">${artista}</p>
-
-                        <span class="mensaje ${stock_clase} ">${stock_texto}</span>
-
+                        <span class="mensaje ${stock_clase}">${stock_texto}</span>
                         <p class="precio">${precio} €</p>
-                        
-                        <button type=button class="addCarrito" onclick="addACarrito(${idDisco})" ${stock_valor == 0 ? "disabled" : ""} >
-                        ${stock_valor == 0 ? "No disponible" : "Añadir al Carrito"}
+
+                        <button type="button" class="addCarrito" onclick="addACarrito(${idDisco})" ${stock_valor == 0 ? "disabled" : ""}>
+                            ${stock_valor == 0 ? "No disponible" : "Añadir al Carrito"}
                         </button>
                     </div>
                 </div>`; 
@@ -41,7 +43,7 @@ class Producto extends HTMLElement{
                 stock el boton se desabilite y por tanto no se pueda pulsar y que ponga el mensaje de no disponible*/
     } 
     static get observedAttributes() { 
-        return ["id","titulo","artista","precio","imagen","stock-clase","stock-texto"]; 
+        return ["iddisco","titulo","artista","precio","imagen","stock-clase","stock-texto"]; 
     }  
         
     attributeChangedCallback() {

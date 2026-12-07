@@ -69,7 +69,7 @@ class Menu extends HTMLElement{
                             ${usuarioElementos}
                         </div>
                         <div class="carrito">
-                            <a href="./carrito.html"><span class="material-symbols-outlined">shopping_cart</span></a><span>0</span>
+                            <a href="./carrito.html"><span class="material-symbols-outlined">shopping_cart</span></a><span id="numeroProductos">0</span>
                         </div>
                     </div>
                 </div>`;

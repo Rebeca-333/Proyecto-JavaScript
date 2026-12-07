@@ -1,5 +1,6 @@
 import { etiquetaMenu } from "./componenteMenu.js";
 import { etiquetaProducto } from "./componenteProducto.js";
+import { etiquetaProductoDetalle } from "./componenteProductoDetalle.js";
 import { Disco ,Usuario, Administrador} from "./clases.js";
 
 
@@ -29,18 +30,23 @@ onload=()=>{
     document.getElementsByName("genero").forEach((checkbox) => {
         checkbox.addEventListener("change", filtrarPorGenero);
     });
-    document.getElementsByName("novedad")[0].addEventListener("change",filtrarPorNovedad);
-    document.getElementsByName("ultimasUnidades")[0].addEventListener("change",ofertasUltimasUnidades);
+    document.getElementsByName("novedad")[0]?.addEventListener("change",filtrarPorNovedad);
+    document.getElementsByName("ultimasUnidades")[0]?.addEventListener("change",ofertasUltimasUnidades);
     document.querySelectorAll(".enlaceDiscos").forEach((enlace) => {
-        enlace.addEventListener("click", filtrardesdeMenu);
+        enlace?.addEventListener("click", filtrardesdeMenu);
     });
+
+    const contenedorDetalle = document.getElementById("productoDetalle");
+    if (contenedorDetalle) {
+        mostrarProductoDetalle();
+    }
 }
 
-/*Aqui se encuentran las funciones que serviran para el filtrado de discos */
+
 
 function MostrarProductos(lista) {
     let contenedorProductos=document.getElementById("contenedorProductos"); 
-    if (!contenedorProductos) return;
+    if (!contenedorProductos){ return;}//esta linea sirve para que si hay un contenedor para los productos no se pinta nada 
     contenedorProductos.innerHTML=""; //vaciamos el html del contendor para luego poder poner los componentes
     lista.forEach(disco => {
         const discoObj = new Disco(
@@ -68,12 +74,63 @@ function MostrarProductos(lista) {
         etiqueta.setAttribute("stock_clase", estadoStock.clase);
         etiqueta.setAttribute("stock_valor", discoObj.stock);
         //Introducimos los atributos para el componente de producto
-
         contenedorProductos.appendChild(etiqueta);
     });
 
 }
-//filtros para la lista de productos 
+
+function obtenerNumeroProductosCarrito() {
+    let usuarioActivo = JSON.parse(localStorage.getItem("usuarioActivo"));
+    let numeroProductos = 0;
+    if (usuarioActivo) {
+        numeroProductos = usuarioActivo.carrito.length;
+    }
+    let numeroProductosElemento = document.getElementById("numeroProductos");
+    if (numeroProductosElemento) {
+        numeroProductosElemento.textContent = numeroProductos;
+    }
+}
+/*Para mostrar un producto a detalle por la id de disco usando cookies*/
+
+export function guardarIdDisco(idDisco) {
+    localStorage.setItem("idDisco", idDisco);
+}
+
+window.guardarIdDisco = guardarIdDisco;
+
+function mostrarProductoDetalle() {
+    let productoDetalle = document.getElementById("productoDetalle");
+    productoDetalle.innerHTML = "";
+    const idDisco = localStorage.getItem("idDisco");
+    const disco = listaDiscos.find(disco => disco.id == idDisco);
+    if (disco) {
+        const discoObj = new Disco(
+            disco.id, 
+            disco.titulo, 
+            disco.artista, 
+            disco.precio,
+            disco.stock,
+            disco.imagen,
+            disco.genero,
+            disco.fechaAgregado
+        );
+        let estadoStock= discoObj.obtenerEstadoStock();
+
+        let etiqueta= document.createElement("app-producto-detalle");
+        etiqueta.setAttribute("idDisco",discoObj.id);
+        etiqueta.setAttribute("titulo",discoObj.titulo);
+        etiqueta.setAttribute("artista",discoObj.artista);
+        etiqueta.setAttribute("precio",discoObj.precio);
+        etiqueta.setAttribute("imagen",discoObj.imagen);
+        etiqueta.setAttribute("stock_texto", estadoStock.texto);
+        etiqueta.setAttribute("stock_clase", estadoStock.clase);
+        etiqueta.setAttribute("stock_valor", discoObj.stock);
+
+        productoDetalle.appendChild(etiqueta);
+    }
+}
+
+/*Aqui se encuentran las funciones que serviran para el filtrado de discos */
 function filtrarPorGenero() {
     let checkboxesGenero = [...document.getElementsByName("genero")];
     let generosSeleccionados= checkboxesGenero.filter(checkbox => checkbox.checked).map(checkbox => checkbox.value);
@@ -107,13 +164,9 @@ function ofertasUltimasUnidades() {
 //funciones extras para filtrado desde menu 
 function filtrardesdeMenu(evento) {
     evento.preventDefault();
-    let enlacesDiscos =[...document.querySelectorAll(".enlaceDiscos")];
+    limpiarCheckboxesFiltros();
     let enlaceSeleccionado = this.getAttribute("name");
-    if(enlaceSeleccionado == "catalogo"){
-        enlacesDiscos.forEach(enlace => {
-            enlace.checked = false;
-        });
-    }else if (enlaceSeleccionado == "novedades") {
+    if (enlaceSeleccionado == "novedades") {
         let checkboxnovedad = document.getElementsByName("novedad")[0];
         checkboxnovedad.checked = true;
         filtrarPorNovedad();
@@ -129,6 +182,13 @@ function filtrardesdeMenu(evento) {
        filtrarPorGenero();
     }
 
+}
+
+//funcion axuliar para limpiar los checkbox 
+function limpiarCheckboxesFiltros() {
+    document.getElementsByName("genero").forEach(checkbox => checkbox.checked = false);
+    document.getElementsByName("novedad")[0].checked = false;
+    document.getElementsByName("ultimasUnidades")[0].checked = false;
 }
 
 //funciones para el Login y el registro
