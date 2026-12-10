@@ -51,16 +51,26 @@ export class Usuario {
     
 
     agregarAlCarrito(disco){
-        let discoElegido= this.carrito.find(producto => producto.id==disco.id);
-        //Comprobamos que el disco añadido existe dentro del carrito o no 
-        if(discoElegido){
-            discoElegido.cantidad=(itemExistente.cantidad || 1) + 1;
+        let discoEnCarrito= this.carrito.find(producto => producto.id==disco.id);
+        let stockDisponible=disco.hayStock();
+        if(stockDisponible){
+            //Comprobamos que el disco añadido existe dentro del carrito o no 
+            if(discoEnCarrito){
+                discoEnCarrito.cantidad=(discoEnCarrito.cantidad || 1) + 1;
+            }else{
+                this.carrito.push({ disco, cantidad: 1 });
+            }
         }else{
-            this.carrito.push({ ...disco, cantidad: 1 });
-        }
+            return "No hay stock disponible para este disco.";
+        }   
     }
 
-    calcularTotalCarrito(){}
+    calcularTotalCarrito(){
+        let totalPrecio=0;
+        this.carrito.forEach(discoEnCarrito=>{
+            totalPrecio+=discoEnCarrito.disco.precio*discoEnCarrito.cantidad;
+        });
+    }
 
     mostrarCarrito(){
         return this.carrito;
@@ -73,9 +83,32 @@ export class Administrador extends Usuario{
         this.discosAgregados = [];
     }
 
-    agregarDiscoInventario() {}
+    agregarDiscoInventario(listaDisco, disco) {
+        let discoExistente = listaDisco.find(d => d.id == disco.id);
+        if (!discoExistente) {
+            listaDisco.push(disco);
+            this.discosAgregados.push(disco.id);
+            return true;
+        } else {
+            return false;
+        }
+    }
 
-    eliminarDiscoInventario(idDisco) {}
+    eliminarDiscoInventario(listaDiscos,idDisco) {
+        let buscarDisco = listaDiscos.findIndex(disco => disco.id == idDisco);
+        if (buscarDisco !== -1) {
+            listaDiscos.splice(buscarDisco, 1);
+            return true;
+        }else{
+            return false;
+        }
 
-    actualizarStockDisco(cantidad) {}
+    }
+
+    actualizarStockDisco(cantidad, listaDiscos , idDisco) {
+        let buscarDisco = listaDiscos.find(disco => disco.id == idDisco);
+        if (buscarDisco !== -1) {
+            buscarDisco.stock += cantidad;
+        }
+    }
 }

@@ -41,6 +41,9 @@ onload=()=>{
     if (contenedorDetalle) {
         mostrarProductoDetalle();
     }
+
+    actualizarCatalogoDiscos();
+    actualizaraddporAdmin();
 }
 
 
@@ -264,4 +267,106 @@ function creandoUsuario(evento){
 function cerrarSesion(){
     localStorage.removeItem("usuarioActivo"); //eliminamos en el localstorage que el usuario esta activo 
     window.location.href="./index.html" // rdirigimos el usuario al index , tendra que mostrar sin ningun usuario logueado
+}
+
+//funciones axuliares para recoger el usuario activo
+function obtenerUsuarioActivo() {
+    let usuarioActivo = JSON.parse(localStorage.getItem("usuarioActivo"));
+    return new Usuario(usuarioActivo.id, usuarioActivo.nombre, usuarioActivo.email, usuarioActivo.password, usuarioActivo.rol, usuarioActivo.carrito);
+}
+
+function obtenerAdministradorActivo() {
+    let usuarioActivo = JSON.parse(localStorage.getItem("usuarioActivo"));
+    return new Administrador(usuarioActivo.id, usuarioActivo.nombre, usuarioActivo.email, usuarioActivo.password);
+}
+
+
+//funciones para el panel del administrador
+
+export function agregarDisco(evento){
+    evento.preventDefault();
+    let administrador=obtenerAdministradorActivo();
+    let nombre = document.getElementById("nombre").value.trim();
+    
+    let artista = document.getElementById("artista").value.trim();
+    let precio = parseFloat(document.getElementById("precio").value);
+    let genero= document.getElementById("genero").value.trim();
+    let stock = parseInt(document.getElementById("stock").value);
+    let imagen = document.getElementById("imagen").value.trim();
+
+    let nuevoDisco = new Disco(listaDiscos.length + 1, nombre, artista, precio, stock, imagen, genero , new Date().toISOString());
+    administrador.agregarDiscoInventario(listaDiscos,nuevoDisco);
+}
+window.agregarDisco = agregarDisco;
+
+export function eliminarDisco(evento){
+    evento.preventDefault();
+    let administrador=obtenerAdministradorActivo();
+    let idDisco = parseInt(document.getElementById("idDiscoEliminar").value);
+    administrador.eliminarDisco(idDisco, listaDiscos);
+    actualizarCatalogoDiscos();
+    actualizaraddporAdmin();   
+}
+
+window.eliminarDisco = eliminarDisco;
+
+export function modificarStockDisco(evento){
+    evento.preventDefault();
+    let administrador=obtenerAdministradorActivo();
+    let idDisco = parseInt(document.getElementById("idDiscoMod").value);
+    let cantidadStock = parseInt(document.getElementById("stock").value);
+    administrador.modificarStockDisco(idDisco, cantidadStock, listaDiscos);
+    actualizarCatalogoDiscos();
+    actualizaraddporAdmin();  
+}
+
+window.modificarStockDisco=modificarStockDisco;
+
+function actualizarCatalogoDiscos() {
+    let cuerpoTabla = document.getElementById("cuerpotablaDiscos");
+    cuerpoTabla.innerHTML = "";
+
+    listaDiscos.forEach(disco => {
+        let fila = document.createElement("tr");
+        fila.insertAdjacentHTML("beforeend",`
+            <td>${disco.id}</td>
+            <td>${disco.titulo}</td>
+            <td>${disco.artista}</td>
+            <td>${disco.precio}</td>
+            <td>${disco.genero}</td>
+            <td>${disco.stock}</td>
+            <td><img src="./imagenes/${disco.imagen}" alt="${disco.titulo}" width="50"></td>
+        `);
+        cuerpoTabla.appendChild(fila);
+    });
+}
+
+function actualizaraddporAdmin() {
+    let cuerpoTabla = document.getElementById("cuerpoTablaDiscosAdminCreados");
+    cuerpoTabla.innerHTML = "";
+
+    let usuarioActivo = JSON.parse(localStorage.getItem("usuarioActivo"));
+    let idDiscosAgregados= usuarioActivo.discosAgregados;
+
+    if(idDiscosAgregados.length == 0){
+        cuerpoTabla.insertAdjacentHTML("beforeend", "<tr><td colspan='7'>No hay discos añadidos por el administrador</td></tr>");
+    }else{
+        idDiscosAgregados.forEach(idDisco => {
+            let disco = listaDiscos.find(disco => disco.id == idDisco);
+            let fila = document.createElement("tr");
+            if (disco) {
+                    fila.insertAdjacentHTML("beforeend",`
+                    <td>${disco.id}</td>
+                    <td><img src="./imagenes/${disco.imagen}" alt="${disco.titulo}" width="50"></td>
+                    <td>${disco.titulo}</td>
+                    <td>${disco.artista}</td>
+                    <td>${disco.precio}</td>
+                    <td>${disco.genero}</td>
+                    <td>${disco.stock}</td>
+                    
+                `);
+                cuerpoTabla.appendChild(fila);
+            }
+        });
+    }
 }

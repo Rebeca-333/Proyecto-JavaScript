@@ -735,3 +735,210 @@ app-menu {
     background-color: #1c2b21;
     color: #ffffff;
 }
+
+/* ==========================================
+   7. ESTILOS PARA EL PANEL DE ADMINISTRACIÓN
+   ========================================== */
+   
+/* Contenedor principal compartido (admin y usuario común) */
+.perfil {
+    max-width: 1120px;
+    margin: 2rem auto;
+    padding: 2rem;
+    background-color: #ffffff;
+    border: 1px solid #e4e4e7;
+    border-radius: 14px;
+    box-shadow: 0 6px 24px rgba(0, 0, 0, 0.05);
+    font-family: inherit;
+    color: #18181b;
+}
+
+/* Cabecera del perfil */
+.perfil > h2 {
+    margin: 0 0 0.4rem 0;
+    font-size: 1.85rem;
+    font-weight: 700;
+    color: #111827;
+}
+
+.perfil > p {
+    margin: 0 0 2rem 0;
+    font-size: 1rem;
+    color: #52525b;
+    line-height: 1.5;
+}
+
+/* Bloque de consulta: div que contiene h3 y tabla */
+.perfil .catalogoDiscos {
+    margin-bottom: 2.5rem;
+}
+
+.perfil h3 {
+    margin: 0 0 1rem 0;
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: #18181b;
+}
+
+.perfil table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.95rem;
+    background-color: #ffffff;
+    border: 1px solid #e4e4e7;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.perfil thead {
+    background-color: #f4f4f6;
+}
+
+.perfil th,
+.perfil td {
+    padding: 0.75rem 0.9rem;
+    text-align: left;
+    border-bottom: 1px solid #e4e4e7;
+    vertical-align: middle;
+}
+
+.perfil th {
+    font-weight: 700;
+    color: #27272a;
+}
+
+.perfil tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.perfil tbody tr:hover {
+    background-color: #fafafa;
+}
+
+.perfil table img {
+    width: 48px;
+    height: 48px;
+    object-fit: cover;
+    border-radius: 6px;
+    display: block;
+}
+
+/* Contenedor general de los tres formularios */
+/* Contenedor de los tres formularios */
+.perfil .funciones {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.5rem;
+    align-items: start;
+    margin-bottom: 2.5rem;
+}
+
+/* Cada bloque de formulario */
+.perfil .funciones > div,
+.perfil .addDisco,
+.perfil .eliminarDisco,
+.perfil .modificarStockDisco {
+    background-color: #f9fafb;
+    border: 1px solid #e4e4e7;
+    border-radius: 12px;
+    padding: 1.35rem;
+}
+
+/* Formulario y elementos internos */
+.perfil .funciones form,
+.perfil .funciones > div {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.perfil .funciones h3 {
+    margin: 0 0 0.25rem 0;
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: #111827;
+}
+
+.perfil .funciones label {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #27272a;
+    margin-top: 0.2rem;
+}
+
+.perfil .funciones input {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 0.65rem 0.8rem;
+    font-size: 0.95rem;
+    color: #18181b;
+    background-color: #ffffff;
+    border: 1px solid #d4d4d8;
+    border-radius: 8px;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.perfil .funciones input:focus {
+    outline: none;
+    border-color: #18181b;
+    box-shadow: 0 0 0 3px rgba(24, 24, 27, 0.12);
+}
+
+/* Mismo estilo para los tres botones */
+.perfil .funciones button,
+.perfil .addDisco button,
+.perfil .eliminarDisco button,
+.perfil .modificarStockDisco button {
+    width: 100%;
+    margin-top: 0.5rem;
+    padding: 0.75rem 1rem;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: #ffffff;
+    background-color: #18181b;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.15s ease;
+}
+
+.perfil .funciones button:hover,
+.perfil .addDisco button:hover,
+.perfil .eliminarDisco button:hover,
+.perfil .modificarStockDisco button:hover {
+    background-color: #3f3f46;
+    transform: translateY(-1px);
+}
+
+.perfil .funciones button:active,
+.perfil .addDisco button:active,
+.perfil .eliminarDisco button:active,
+.perfil .modificarStockDisco button:active {
+    transform: translateY(0);
+}
+
+/* Responsive */
+@media (max-width: 960px) {
+    .perfil .funciones {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Responsive */
+@media (max-width: 960px) {
+    .perfil .funciones {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 720px) {
+    .perfil {
+        margin: 1rem;
+        padding: 1.25rem;
+    }
+
+    .perfil table {
+        display: block;
+        overflow-x: auto;
+    }
+}
