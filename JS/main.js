@@ -13,6 +13,7 @@ fetch("JS/JSON/discos.json")
     .then(discos=>{
         listaDiscos = discos;
         MostrarProductos(listaDiscos);
+        GuardarListaDiscos(listaDiscos);
     });
 //Pillamos los datos de discos.js y mostramos los Productos
 
@@ -42,11 +43,23 @@ onload=()=>{
         mostrarProductoDetalle();
     }
 
+    //Cargamos las funciones para el panel admin
+    document.getElementById("agregarDisco").addEventListener("click",agregarDisco);
+    document.getElementById("eliminarDisco").addEventListener("click",eliminarDisco);
+    document.getElementById("modificarStockDisco").addEventListener("click",modificarStockDisco);
+
     actualizarCatalogoDiscos();
     actualizaraddporAdmin();
 }
 
+function ObtenerListaDiscos(){
+    let listaStorageDiscos=localStorage.getItem("inventario-discos");
+    return listaStorageDiscos;
+}
 
+function GuardarListaDiscos(lista){
+    localStorage.setItem("inventario-discos",JSON.stringify(lista));
+}
 
 function MostrarProductos(lista) {
     let contenedorProductos=document.getElementById("contenedorProductos"); 
@@ -283,44 +296,56 @@ function obtenerAdministradorActivo() {
 
 //funciones para el panel del administrador
 
-export function agregarDisco(evento){
+function agregarDisco(evento){
     evento.preventDefault();
     let administrador=obtenerAdministradorActivo();
     let nombre = document.getElementById("nombre").value.trim();
     
     let artista = document.getElementById("artista").value.trim();
     let precio = parseFloat(document.getElementById("precio").value);
-    let genero= document.getElementById("genero").value.trim();
+    
+    let listaGenero= document.getElementById("genero");
+    let indiceGeneroSeleccionado=listaGenero.selectedIndex;
+    let generoSeleccionado= listaGenero.options[indiceGeneroSeleccionado];
+    let genero=generoSeleccionado.value;
+
     let stock = parseInt(document.getElementById("stock").value);
     let imagen = document.getElementById("imagen").value.trim();
 
     let nuevoDisco = new Disco(listaDiscos.length + 1, nombre, artista, precio, stock, imagen, genero , new Date().toISOString());
     administrador.agregarDiscoInventario(listaDiscos,nuevoDisco);
+    actualizarCatalogoDiscos();
+    actualizaraddporAdmin();
 }
-window.agregarDisco = agregarDisco;
 
-export function eliminarDisco(evento){
+function eliminarDisco(evento){
     evento.preventDefault();
     let administrador=obtenerAdministradorActivo();
     let idDisco = parseInt(document.getElementById("idDiscoEliminar").value);
-    administrador.eliminarDisco(idDisco, listaDiscos);
+
+    const discoEliminado=administrador.eliminarDiscoInventario(listaDiscos,idDisco);
+    if(!discoEliminado){
+        alert("No se encontro ningun disco con el id introducido ");
+        return;
+    }else{
+        alert("funciona")
+    }
+
     actualizarCatalogoDiscos();
     actualizaraddporAdmin();   
 }
 
-window.eliminarDisco = eliminarDisco;
 
-export function modificarStockDisco(evento){
+function modificarStockDisco(evento){
     evento.preventDefault();
     let administrador=obtenerAdministradorActivo();
     let idDisco = parseInt(document.getElementById("idDiscoMod").value);
-    let cantidadStock = parseInt(document.getElementById("stock").value);
-    administrador.modificarStockDisco(idDisco, cantidadStock, listaDiscos);
+    let cantidadStock = parseInt(document.getElementById("stockMod").value);
+    console.log(cantidadStock)
+    administrador.actualizarStockDisco(idDisco, cantidadStock, listaDiscos);
     actualizarCatalogoDiscos();
     actualizaraddporAdmin();  
 }
-
-window.modificarStockDisco=modificarStockDisco;
 
 function actualizarCatalogoDiscos() {
     let cuerpoTabla = document.getElementById("cuerpotablaDiscos");

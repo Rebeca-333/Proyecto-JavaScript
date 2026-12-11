@@ -83,10 +83,10 @@ export class Administrador extends Usuario{
         this.discosAgregados = [];
     }
 
-    agregarDiscoInventario(listaDisco, disco) {
-        let discoExistente = listaDisco.find(d => d.id == disco.id);
+    agregarDiscoInventario(listaDiscos, disco) {
+        let discoExistente = listaDiscos.some(d => d.id == disco.id);
         if (!discoExistente) {
-            listaDisco.push(disco);
+            listaDiscos.push(disco);
             this.discosAgregados.push(disco.id);
             return true;
         } else {
@@ -96,19 +96,25 @@ export class Administrador extends Usuario{
 
     eliminarDiscoInventario(listaDiscos,idDisco) {
         let buscarDisco = listaDiscos.findIndex(disco => disco.id == idDisco);
-        if (buscarDisco !== -1) {
+        if (buscarDisco != -1) {
             listaDiscos.splice(buscarDisco, 1);
             return true;
         }else{
             return false;
         }
-
+        
     }
 
-    actualizarStockDisco(cantidad, listaDiscos , idDisco) {
+    actualizarStockDisco(idDisco ,cantidad, listaDiscos ) {
         let buscarDisco = listaDiscos.find(disco => disco.id == idDisco);
-        if (buscarDisco !== -1) {
-            buscarDisco.stock += cantidad;
+        if (buscarDisco) {
+            let stockDisco=parseInt(buscarDisco.stock);
+            console.log(cantidad)
+            buscarDisco.stock = stockDisco + cantidad;
+            return true;
+        }else{
+            return false;
         }
+
     }
 }
